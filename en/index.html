@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#faf8f1">
+<title>D2I · A home for two · Shower or bath?</title>
+<meta name="description" content="Two layouts for a small home with a covered terrace. Explore each one and choose where you’d like to live.">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#faf8f1;--ink:#183d32;--soft:#4e645b;--line:#c9cfc2;--accent:#a14629;--serif:Georgia,'Times New Roman',serif;--margin:clamp(16px,4vw,70px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent;padding:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c36336;outline-offset:3px}
+.wrap{width:min(1370px,100% - 2 * var(--margin));margin:auto}
+header{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,.brand,.switch,.row,.steps,.bottom{display:flex;align-items:center}
+.bar,.row,.bottom{justify-content:space-between;gap:18px}
+.bar{min-height:79px}.brand{gap:13px;font:normal clamp(25px,2.5vw,38px)/1 var(--serif);letter-spacing:-.045em;margin:0}
+.brand svg{width:52px;color:var(--accent)}
+.switch{padding:4px;background:#e8ebe1;border-radius:32px;gap:2px}
+.switch button{min-height:42px;padding:7px 20px;border-radius:28px;font-weight:570;font-size:15px;}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}
+.switch button[aria-pressed=false]:hover{background:#d7dfd4}
+.intro{margin:18px 0 14px;font-size:15px;color:var(--soft)}.intro strong{font-weight:570;color:var(--ink)}
+figure{margin:0;min-width:0}
+.photo{display:block;width:100%;position:relative;overflow:hidden;background:#e1e4d8;cursor:zoom-in;border-radius:10px}
+.photo img{width:100%;display:block;height:auto;aspect-ratio:1.44;object-fit:cover;transition:transform .5s}
+#hero .photo img{aspect-ratio:1800/864;max-height:66vh;object-fit:contain}
+#hero{max-width:min(100%,137.5vh);margin:auto}
+#hero .photo{border-radius:16px}
+.photo:after{content:'⤢';position:absolute;bottom:12px;right:12px;border-radius:50%;width:33px;height:33px;background:#faf8f1ed;font:23px/31px system-ui;color:var(--ink);opacity:.94}
+@media(hover:hover){.photo:hover img{transform:scale(1.025)}}
+figcaption{padding-top:13px}h2,h3,p{margin:0}
+h2{font:normal clamp(32px,3.4vw,54px)/1.08 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h3{font:normal clamp(23px,1.95vw,31px)/1.16 var(--serif);letter-spacing:-.025em}
+figcaption p,.lead{font-size:16px;line-height:1.49;color:var(--soft);margin-top:7px}
+#hero figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:22px}#hero h3{font:570 17px/1.45 system-ui;letter-spacing:0}
+#hero p{margin:0;text-align:right;font-size:15px}
+section{margin-top:clamp(40px,5vw,79px);border-top:1px solid var(--line);padding-top:25px}
+.kicker{font-weight:650;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:25px}
+.grid.two{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}.full .photo img{aspect-ratio:1800/864}.full:first-child:not(.outdoor) .photo img,.summary .photo img{aspect-ratio:1800/790;object-fit:contain}
+.full figcaption{max-width:800px}
+#choice{margin-top:64px;background:#e9ede3;padding:52px 0 65px}
+#choice .lead{max-width:680px}
+.summary{gap:20px}.summary .photo{border:1px solid #c4ccbf}
+form{margin-top:24px;max-width:820px}fieldset{padding:0;border:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 25px}legend,label{font-size:16px;font-weight:550}
+legend{margin-bottom:8px}input{accent-color:var(--ink);margin:0 7px 0 0}
+textarea{display:block;width:100%;margin-top:16px;padding:14px;border-radius:10px;border:1px solid #95a69a;background:var(--paper);resize:vertical}
+form button{border-radius:40px;background:var(--ink);color:white;padding:12px 22px;font-size:16px;flex-shrink:0}
+form .row{margin-top:16px;justify-content:flex-start}#status{font-size:14px;color:var(--soft)}
+dialog{background:#12251f;color:#faf8f1;border:none;width:100%;height:100%;max-height:100%;max-width:100%;margin:0;padding:16px var(--margin) 24px}
+dialog[open]{display:flex;flex-direction:column;gap:16px}body:has(dialog[open]){overflow:hidden}
+dialog .switch{color:var(--ink);background:#f6f7f0}
+dialog .row{justify-content:center;position:relative}
+#close{position:absolute;right:0;font-size:32px;line-height:1}
+#big{display:block;flex:1;width:100%;min-height:0;object-fit:contain;touch-action:pan-y pinch-zoom}
+#detail{flex:1;max-width:850px}#detail p{color:#d3dfd4;margin:6px 0;font-size:16px}
+.steps{gap:15px;font-size:15px;font-variant-numeric:tabular-nums}.steps button,#close{width:44px;height:44px;border:1px solid #ffffff73;border-radius:50%}.steps button{font-size:22px}
+@media(max-width:830px){
+.bar{flex-direction:column;gap:10px;padding:12px 0}.brand svg{width:39px}
+.grid{gap:26px 15px}.intro{font-size:14px;align-items:start}.intro strong{flex-shrink:0}
+#hero figcaption{display:block}#hero p{text-align:left;margin-top:4px}
+figcaption p,.lead{font-size:15px}.bottom{flex-direction:column;align-items:stretch}.steps{justify-content:center}
+}
+@media(max-width:680px){
+.grid,.grid.two{grid-template-columns:1fr}.intro{flex-direction:column-reverse;gap:4px;margin:13px 0}.intro span{font-size:13px}
+.switch button{font-size:14px;min-height:39px;padding:7px 13px}.bar .switch{width:100%;max-width:365px}.bar button{flex:auto}
+#hero .photo{border-radius:9px}#hero h3{font-size:16px}
+.grid{margin-top:19px}section{padding-top:20px}figcaption{padding-top:10px}
+dialog{padding:12px}dialog .row{justify-content:flex-start}dialog .switch button{font-size:13px;padding-inline:10px}#close{width:38px;height:38px;font-size:25px}
+#choice{padding:32px 0}form .row{align-items:start;flex-direction:column;gap:10px}
+#detail{min-height:140px}.photo:after{width:27px;height:27px;font-size:19px;line-height:25px;right:8px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(orientation:landscape) and (max-height:510px) {
+ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,34%);grid-template-rows:48px minmax(0,1fr);gap:8px 16px;padding:8px 14px}
+ dialog .row{grid-column:1/-1}#big{height:100%;min-width:0}.bottom{flex-direction:column;overflow:auto;gap:8px;align-items:stretch}#detail{min-height:auto}#detail p{font-size:14px}.steps{justify-content:center}
+ .bar{flex-direction:row;min-height:0;padding:6px 0}.brand{font-size:22px}.brand svg{display:none}.bar .switch{width:auto}.switch button{padding:5px 12px;font-size:13px;min-height:34px}
+}
+#hero{position:relative}
+#open3{position:absolute;z-index:2;left:16px;top:16px;display:flex;align-items:center;gap:9px;background:#173e33;color:white;padding:12px 21px;border-radius:32px;font-size:16px;font-weight:600;box-shadow:0 2px 10px #0002}#open3:hover{background:#225e4b}
+.lang{font-size:14px;font-weight:650;color:var(--ink);text-decoration:none;padding:10px 5px;border-bottom:2px solid #ad6143}.bar .switch{margin-left:auto}
+#orbit{background:#f8f7ef;color:var(--ink);padding:14px;gap:12px}
+#model{position:relative;min-height:0;flex:1;width:100%;border-radius:12px;overflow:hidden;background:#dee9e4}
+#model canvas{width:100%!important;height:100%!important;cursor:grab;touch-action:none;display:block;position:absolute;inset:0}
+#model canvas:active{cursor:grabbing}
+#loading{position:absolute;top:45%;left:10%;width:80%;text-align:center}
+#end3{position:absolute;right:0;width:40px;height:40px;border:1px solid #b6c9bf;border-radius:50%;font-size:27px;line-height:1}
+#orbit .switch{background:#e1e8dd}
+#tools{display:flex;justify-content:center;align-items:center;gap:6px}
+#tools button{padding:10px 16px;border-radius:30px;font:550 15px system-ui;background:#e6eade}
+#tools [aria-pressed=true]{background:var(--ink);color:white}
+#orbit p{font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:830px){.lang{position:absolute;right:var(--margin);top:8px;padding:5px 0}.bar .switch{margin-left:0}#open3{top:9px;left:8px;font-size:14px;padding:8px 12px}#orbit{padding:9px;gap:8px}#tools button{padding:10px 9px;font-size:13px}#tools{gap:3px;flex-wrap:wrap}#orbit .switch button{padding:8px 9px;font-size:13px}}
+@media(orientation:landscape) and (max-height:510px){#orbit[open]{display:flex;gap:5px;padding:4px}#orbit p{display:none}#tools button{font-size:13px;padding:6px 12px}.lang{position:static}}
+@media(max-width:359px){#orbit .switch button,#tools button{font-size:12px;padding:8px 6px}}
+</style><style>
+ .summary.grid{grid-template-columns:repeat(3,1fr)}
+ .switch button{padding-inline:13px}
+ #orbit #tools{gap:4px}
+ #fast{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+ #fast button{border-radius:10px;background:#e7ede3;padding:8px 12px;font:550 14px system-ui}
+ #fast button[aria-pressed=true]{background:#194739;color:white}
+ @media(max-width:860px){.summary.grid{grid-template-columns:1fr}#fast button{padding:6px;font-size:12px}.switch button,dialog .switch button,#orbit .switch button{font-size:12px;padding-inline:7px}dialog .row{justify-content:flex-start}#orbit .row{justify-content:flex-start}}
+ @media(max-width:450px),(max-height:510px){#fast{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;flex-shrink:0}#fast button{white-space:nowrap;min-height:32px}#orbit p{display:none}}
+ @media(max-width:370px){dialog .switch button,#orbit .switch button{font-size:11px;padding-inline:4px}#end3,#close{width:30px;height:30px}#orbit{padding-inline:5px}}
+ </style></head>
+<body><header><div class="wrap bar">
+<h1 class="brand"><svg aria-hidden="true" viewBox="0 0 62 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1 36h60M5 36V10L37 4v32M2 11l38-8M37 12l24 4M57 15v21M12 36V19h17v17M20 19v17M42 28h10M47 28v8"/></svg>A home for two</h1>
+<div class="switch" role="group" aria-label="Choose a layout"></div><a class="lang" href="index.html" lang="ru" aria-label="Russian">RU</a></div></header>
+<main><div class="wrap">
+<div class="row intro"><span>Switch layouts to compare the same view. Tap a picture to enlarge it.</span><strong>Home 7 × 2.55 m · Terrace 7 × 2.45 m</strong></div>
+<div id="hero"><button id="open3" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1 22 7v10l-10 6-10-6V7zM2 7l10 6 10-6M12 13v10"/></svg>View in 3D</button></div><div id="tour"></div></div>
+<section id="choice"><div class="wrap"><div class="kicker">Side by side</div>
+<h2>Which home would you choose for two?</h2>
+<p class="lead">Imagine one person cooking while the other comes home. Where would it be easier to move past each other? What matters most to you?</p>
+<div class="grid two summary"></div>
+<form><fieldset><legend>My choice</legend>
+<label><input type="radio" name="choice" required value="A · Shower layout">A · Shower</label><label><input type="radio" name="choice" value="B · Crosswise bath">B · Crosswise bath</label><label><input type="radio" name="choice" value="B · Lengthwise bath">B · Lengthwise bath</label><label><input type="radio" name="choice" value="Still undecided">Still undecided</label>
+</fieldset><textarea aria-label="Your comments" rows="3" maxlength="1800" placeholder="What would tip the balance? What would you change?"></textarea>
+<div class="row"><button type="submit">Copy feedback</button><p id="status" role="status">Paste your feedback into a message to the person who sent you this page. Nothing is sent automatically.</p></div></form>
+</div></section></main>
+<dialog aria-label="Photo viewer"><div class="row"><div class="switch" role="group" aria-label="Choose a layout"></div><button id="close" aria-label="Close">×</button></div>
+<img id="big" alt=""><div class="bottom"><div id="detail" aria-live="polite"></div><div class="steps"><button id="prev" aria-label="Previous image">←</button><span id="count"></span><button id="next" aria-label="Next image">→</button></div></div></dialog>
+<dialog id="orbit" aria-label="View in 3D"><div class="row"><div class="switch" role="group" aria-label="Choose a layout"></div><button id="end3" aria-label="Close">×</button></div>
+<div id="model"><span id="loading" role="status"></span></div>
+<div id="tools"><button data-mode>Exterior</button><button data-mode>Terrace</button><button data-mode>Inside</button><button id="season" aria-pressed="false">☀ Summer</button></div>
+<p>Drag to rotate. Pinch or scroll to zoom. Tap the same view again to reset it.</p></dialog>
+<script>
+const $=s=>document.querySelector(s), dialog=$('dialog');
+const labels=["A · Shower", "B · Across", "B · Along"];
+const pages=[
+ ['hero',['The shower layout · Entrance on the right','The bath layout · Entrance near the middle'],['Step in from the terrace into a separate hall. The kitchen and dining table are to your left.','Moving the door 1.84 m towards the window gives the bathroom the full width of the house.']],
+ ['storage','A shared wardrobe','A 60 cm wardrobe sits between the sofa and the kitchen. A mirror case sits below the shared rail. The bottom drawer has a solid front and holds clean clothes.'],
+ ['ottoman','The daytime sofa','Stretch out on the 90 cm wide chaise or sit with two loose cushions and a bolster for an armrest. Remove all three before lowering the bed.'],
+ ['unfolded','The bed at night','A padded wall pocket beside the far pillow holds a closed laptop up to 360 × 250 × 25 mm. Open the bed in 3D and select Laptop pocket. Remove the laptop before folding the bed.'],
+ ['plan','From bed to front door',['The raised sleeping area is on the left, the kitchen in the middle and the bathroom alongside the hall. You can get to the bathroom without stepping on the doormat.','The bath spans the far end. Walk between the kitchen and the doormat to reach the bathroom at night.']],
+ [['hall','entry'],['A separate hallway','A bench by the entrance'],['The plan allows 87 cm for the hall. Two tiers of shoe racks fit below the bench and the utility cupboard, with a tray for wet shoes.','A 680 mm AC unit is shown above the 68 × 33 cm bench. Check mounting and clearances before ordering. In 3D select Entry, then AC unit or Vacuum.']],
+ [['cleaning','utility'],['Beside the bench','Behind the mirror'],['A 130 cm high compartment holds the upright vacuum and mop. The broom and dustpan hang inside the door.','A 48 cm wide mirrored cupboard faces the entrance. The compartment for the vacuum is 130 cm high.']],
+ [['cupboards','sweep'],['Overhead storage','Behind the vacuum'],['One compartment holds hats and gloves. The other has space for slippers and shoe brushes.','The broom and dustpan hang on the back panel. Take out the vacuum first to reach them.']],
+ ['kitchen','Cooking by the window','The base scheme uses EGGER W1000 ST9 Premium White for cabinet interiors and fronts. The 2020 × 625 mm counter and splashback share Slotex e1 6035/SL Silver Marble. Veining is illustrative.'],
+ ['fridge','Under-counter fridge','A compact fridge keeps the worktop clear. There’s less room for groceries than in a tall fridge.'],
+ ['meal',['Table for two · 80 × 72 cm','Table for two · 70 × 72 cm'],'Two folding chairs face each other. After dinner the tabletop folds down against the wall under the window.'],
+ ['tabletop','Behind the chairs',['The entrance and doormat are well away from the table. The raised platform starts near the chair on the left.','The right chair almost touches the doormat. Tuck it in to give someone coming home more space.']],
+ [['bath','wet'],['A walk-in shower','A bath under the high window'],['The basin, toilet and shower line one wall of the 230 × 120 cm bathroom. The water heater sits above the toilet. The near wall is hidden in this view.','The 180 × 70 cm tub runs across the end of the house. The basin faces the toilet, with a water heater above the toilet.']],
+ ['wash','Loading the washer-dryer','The washer-dryer is 60 cm wide and fits under the basin. The open door takes up part of the walkway.'],
+ [['wcStock','caddy'],['Behind the mirror','At the end of the tub'],['The mirrored cabinet has room for toiletries and spare rolls of toilet paper.','Three shelves with raised edges hold bottles. A ledge at each end fills the remaining 18.5 cm.']],
+ ['map','Bathroom from above',['There’s about 60 cm in front of the toilet. Imagine walking past the basin to the shower.','The 97 cm between the basin and toilet doubles as the space for stepping out of the bath.']],
+ [['evening','studio'],'Working after dark',['Unfold half the table and draw the curtain around the bed while the other person sleeps.','There’s room to work at the window with the bed down. The entrance is close to the desk.']],
+ ['vanity','A dressing table','Open the mirror case on the table by the window. The case fits on a wardrobe shelf below the clothes rail, leaving the space under the table clear.'],
+ ['organize','Above the end window','Three compartments hold light items such as spare pillowcases or seasonal clothing in shallow boxes.'],
+ ['deck','A clear roof over the terrace',['The canopy is clear solid polycarbonate. The sofa sits to the left of the door. Both stairways lead to the entrance without crossing the dining area.','The canopy is clear solid polycarbonate. The sofa moves to the right of the door. Coming up the side steps, walk past the sofa to get inside.']],
+ ['mealout','Four seats in the shade','A round table, 100 cm across, with four armchairs. The chairs sit diagonally so there’s room to pull them out. Both the seats and the backs have removable cushions.'],
+ ['buffet','A sideboard under the window','The 102 cm cabinet keeps the serving tray and outdoor tableware close at hand. Its top sits below the window.'],
+ ['lounge','A sofa facing the garden','A 162 cm sofa for two with storage drawers in the base. Bring the cushions indoors for the winter once they are dry.'],
+ ['winter','Winter on the terrace','Clear flexible PVC screens close off three sides. Zipped sections serve both stairways. Close the exposed side in driving rain. Use fitted covers on dry furniture and clear snow from the entrances. The terrace is unheated and the screens are not watertight.'],
+ ['pullAway','A table in the wardrobe','An optional pull-out table takes the place of the top drawer. Both sections fit behind the white front below the clothes rail. The window table folds against the wall.'],
+ ['pullMeal','Pull it out for dinner','Two leaves and a folding support form a 100 × 52.6 cm table for two, seated side by side. The gap at the window is just 57 cm before finishes, so the route to the sofa is narrow.'],
+ ['pullWork','From dinner to desk','One chair is enough for laptop work. Clear the tabletop and fold it away to reach the drawers below.'],
+ ['lapDesk','Work from the sofa','An 80 × 48 cm desk stands on the platform in front of the short seat. The laptop panel tilts to 0°, 8°, 14° or 20° while the mouse stays on a flat surface.'],
+ ['lapShelf','A slot below the TV','Fold both leg frames inwards. The desk stands upright behind a low lip and two retaining clips below the TV shelf.'],
+ ['porch','Back from a walk','Two coat hooks, two umbrellas with a drip tray and a rack for one pair of boots. Take the boot jack off its hook, set it on the deck, step on its base and slip the other heel into the notch.'],
+ ['mesh','Summer insect screens','Mesh panels fit outside the posts in place of the clear PVC screens. Each entrance has two weighted mesh panels with magnets sewn into the centre seam to close behind you. Use the season button in 3D to cycle between open, winter and mesh views.'],
+ ['stair','Removable handrails','The rail posts attach to the stair stringers. The steps and rails come away together, independently of the canopy posts.'],
+ ['roofshot','A detachable canopy','The light roof stays within the width of the walls. Two rows of posts support the clear canopy. The terrace comes apart for transport. Structural loads, connections and transport dimensions still need engineering checks.'],
+ ['snow',['Winter in Ruza · afternoon','Winter in Ruza · dusk'],'An artist’s impression based on the 3D model. The paths and steps have been cleared of snow. Hardware, roofing and furniture details may differ from the design.'],
+ ['sun','Summer in the woods · illustration','An artist’s impression with the screens removed. Refer to the 3D model for the layout, furniture and dimensions.']
+,
+[["basket", "hamper"], "Laundry storage", ["A flat 46 × 8 × 55 cm laundry bag hangs opposite the toilet. Lift it by the handle and pull it towards you to unhook it.", "A removable 170 × 420 × 590 mm basket fits beside the basin. Lift it by both handles. Two hooks sit beside the mirror. Keep spare linen in the wardrobe drawer."]],
+["realottoman", "Morning in the lounge", "Earlier timber finish study. Upholstery and wood tones are illustrative."],
+["realkitchen", "Sunlight in the kitchen", "Earlier timber finish study. Consult the model for appliance positions and scale."],
+["realbed", "Bed unfolded in daylight", "The long edge of the double bed runs parallel to the three platform drawers. Illustrative rendering."]];
+const order=[0,36,38,37,1,2,3,4,5,6,7,8,9,10,11,24,25,26,12,13,14,15,35,16,17,18,27,28,19,20,21,22,29,31,30,32,34,23,33];let side=0,frame=0;
+const pick=(v,s)=>Array.isArray(v)?(v[s]??v[1]):v;
+function entry(i,s){
+ const alt=window.inColour?.(i,s);if(alt)return alt;
+ let [name,title,desc]=pages[i].map(v=>pick(v,s));
+ if(s===2){
+  const changes={"0": ["Lengthwise bath · central entrance", "Same entry and terrace as the crosswise layout. Compare the bathrooms from above."], "12": ["Lengthwise bath", "A 1800 × 700 mm bath opposite the basin and toilet. A nominal 1820 mm bay leaves just 20 mm. Check the finished width before ordering."], "14": ["Water heater above the toilet", "Use the mirror cabinet for spare rolls. A paper holder, hand spray and brush are within reach. Keep the service valves accessible."], "15": ["Bathroom from above", "The model leaves 870 mm between tub and toilet. The basket sits beside the basin, clear of this route."]};if(changes[i])[title,desc]=changes[i];
+  if(i===14)name='heater'
+ }
+ const prefix=i>=36?'a-':s===2&&[4,12,13,14,15,35].includes(i)?'c-':s?'b-':'a-';
+ return ['views/'+prefix+name+'.webp',title,desc]
+}
+const list=[],switches=document.querySelectorAll('.switch');
+function figure(i,fixed){
+ const node=document.createElement('figure');
+ if([4,19,23,33,34].includes(i)&&fixed==null)node.className=i===4?'full':'full outdoor';
+ node.innerHTML='<button class="photo" type="button"><img alt=""></button><figcaption><h3></h3><p></p></figcaption>';
+ const img=node.querySelector('img'),button=node.firstChild;
+ if(i>0){img.loading='lazy';img.decoding='async'}
+ if(!i)img.fetchPriority='high';
+ button.onclick=()=>{frame=i;if(fixed!=null)select(fixed);show();dialog.showModal();$('#close').focus({preventScroll:true})};
+ list.push(()=>{const s=fixed??side,[src,t,d]=entry(i,s);
+ const title=fixed==null?t:labels[s];
+ img.src=src;img.alt=t;button.setAttribute('aria-label','Enlarge · '+title);
+ node.querySelector('h3').textContent=title;node.querySelector('p').textContent=d});
+ return node
+}
+$('#hero').append(figure(0));
+for(const [n,heading,ids] of [
+ ["Interior impressions", "Inside in daylight", [36, 38, 37]],
+ ['01 · Living space','From sofa to bed',[1,2,3]],
+ ['02 · Layout','Entry and storage',[4,5,6,7]],
+ ['03 · Kitchen','Cooking and dining together',[8,9,10,11,24,25,26]],
+ ['04 · Bathroom','Bathing and laundry',[12,13,14,15,35]],
+ ['05 · Personal space','The window nook',[16,17,18,27,28]],
+ ['06 · Terrace','Dining for four and a garden view',[19,20,21,22,29,31,30,32,34,23,33]]
+]){
+ const section=document.createElement('section');
+ section.innerHTML='<div class="kicker">'+n+'</div><h2>'+heading+'</h2><div class="grid '+(ids.length%2===0&&ids[0]!==4?'two':'')+'"></div>';
+ ids.forEach(i=>section.lastChild.append(figure(i)));
+ $('#tour').append(section)
+}
+$('.summary').append(figure(4,0),figure(4,1),figure(4,2));
+function select(s){
+ const anchor=dialog.open?null:list.length&&Array.from(document.querySelectorAll('main figure')).find(f=>f.getBoundingClientRect().bottom>innerHeight*.42);
+ const top=anchor?.getBoundingClientRect().top;
+ side=s;window.changeHouse?.(s);
+ switches.forEach(group=>[...group.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s))));
+ list.forEach(render=>render());
+ if(dialog.open)show();
+ if(anchor&&scrollY>170)scrollBy(0,anchor.getBoundingClientRect().top-top)
+}
+switches.forEach(group=>labels.forEach((label,s)=>{
+ const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>select(s);group.append(btn)
+}));
+select(0);
+function show(){
+ const [src,title,desc]=entry(frame,side);
+ $('#big').src=src;$('#big').alt=title;
+ $('#detail').innerHTML='<h3>'+title+'</h3><p>'+desc+'</p>';
+ $('#count').textContent=(order.indexOf(frame)+1)+' / '+pages.length
+}
+function step(dir){frame=order[(order.indexOf(frame)+pages.length+dir)%pages.length];show()}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').onclick=()=>dialog.close();
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+let start;
+$('#big').ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+$('#big').ontouchend=e=>{if(!start||visualViewport?.scale>1)return;const x=start.clientX-e.changedTouches[0].clientX,y=start.clientY-e.changedTouches[0].clientY;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.35)step(Math.sign(x));start=null};
+const form=$('form'),statusLine=$('#status'),note=$('textarea');
+const initial=statusLine.textContent;
+form.oninput=()=>{statusLine.textContent=initial;$('#manual')?.remove()};
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const value='A home for two. My choice is '+new FormData(form).get('choice')+'.'+(note.value.trim()?'\n'+note.value.trim():'');
+ try{await navigator.clipboard.writeText(value);statusLine.textContent='Copied. Paste it into a message to your friend.'}
+ catch{let manual=$('#manual')||document.createElement('textarea');manual.id='manual';manual.readOnly=true;manual.setAttribute('aria-label','Feedback to copy');manual.value=value;form.append(manual);manual.select();statusLine.textContent='Copy the selected text and send it to your friend.'}
+}
+</script><script src="model/tour.js"></script><style>
+#colours,#colours>div,#finishbar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+#colours{padding:2px 0 16px;gap:10px;font:600 15px/1.3 system-ui}
+#colours button,#finishbar button,#liveFinish,#profiles{display:inline-flex;align-items:center;font:500 14px/1.3 system-ui;gap:7px;border:1px solid #c8d3cb;border-radius:50px;padding:9px 12px;color:#184438;background:#faf9f4}
+#colours button[aria-pressed=true],#finishbar button[aria-pressed=true],#colours button:hover{background:#184438;color:white}
+#colours i{width:19px;height:19px;border-radius:50%;box-shadow:inset 0 0 0 1px #2222}
+#materials{max-width:min(100%,137.5vh);margin:10px auto;padding:13px 18px;background:#eef1e8;border-radius:12px;font:15px/1.4 system-ui}
+#materials summary{cursor:pointer;font-weight:600}
+#materials dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:14px;margin-top:16px}
+#materials dt{font-size:13px;color:#607065}#materials dd{margin:4px 0}
+#finishbar[hidden],#materials[hidden]{display:none}
+#finishbar{margin:0 auto 14px}
+#liveFinish,#profiles{padding:8px;max-width:190px}
+#tools{flex-wrap:wrap}#profiles{font:500 13px system-ui;border-radius:20px;background:#faf9f4;border:1px solid #c8d3cb;color:#184438;padding:7px;max-width:168px}#profileNote{font-size:14px;line-height:1.45;color:#426056;margin:12px auto 16px;max-width:min(100%,137.5vh)}
+@media(max-width:700px){#colours button,#finishbar button{font-size:12px;padding:7px;gap:5px}#colours>div,#finishbar{gap:5px}#colours i{width:16px;height:16px}#colours{gap:7px;padding-bottom:10px}#liveFinish,#profiles{font-size:12px;max-width:145px}}
+</style>
+<script>
+(()=>{
+const [sets,keys,views]=[[["Linen & oak", "Grand Line C8 A Satin 0,5 · RAL 9003 · ref. 80358", "W1000 ST9 / H3157 ST12", "H3157 ST12", "H3157 ST12", "Austin 13 winter moss / 09 rust", "RAL 9010", "RAL 9003"], ["Warm white", "Grand Line C8 A Satin 0,5 · RAL 9003 · ref. 80358 / C8 PE 0,5 · RAL 7004 · ref. 00000002718", "W1000 ST9 / W1000 ST9", "H3157 ST12", "W1000 ST9", "Austin 02 beige / 04 stone", "RAL 9016", "RAL 9002"], ["Pine forest", "Grand Line C8 A Satin 0,5 · RAL 9003 · ref. 80358 / C8 0,5 · RAL 6005 · N9141, sample", "W1000 ST9 / U604 ST9", "H1180 ST37", "U604 ST9", "Austin 03 antelope / 13 winter moss", "RAL 1013", "RAL 6005"], ["Walnut & graphite", "C8 PE 0,5 · RAL 7004 · ref. 00000002718 / C8 0,5 · RAL 7024 · ref. 36925", "U702 ST9 / 18 mm MDF · RAL 7024 · 10 GU", "F186 ST9", "H1714 ST19", "Austin 18 grey / 10 golden yellow", "RAL 9002", "RAL 7024"], ["Fired clay", "C8 0,5 · RAL 1015 · ref. 322564 / Stynergy C8 B CORUNDUM50 0,50 · RAL 8004 · ST-00016011", "W1000 ST9 / U335 ST9", "H1180 ST37", "H1180 ST37", "Austin 09 rust / 01 ivory", "RAL 1013", "RAL 8004"], ["Lake house", "Grand Line C8 A Satin 0,5 · RAL 9003 · ref. 80358 / C8 0,5 · RAL 5005 · ref. 57561", "W1000 ST9 / U504 ST9", "H3157 ST12", "W1000 ST9", "Austin 15 deep blue / 10 golden yellow", "RAL 9016", "RAL 5008"]], ["Steel cladding", "EGGER kitchen · top / base", "HPL worktop decor", "Sofa wall", "Sofa & cushions", "Wall paint", "Exterior accent"], ["Facade", "Living room", "Kitchen", "Canopy frame"]],en=document.documentElement.lang==='en';
+const base=en?'White & marble':'Белый и мрамор';
+const live=document.createElement('select');live.id='liveFinish';live.setAttribute('aria-label',en?'3D finishes':'Отделка в 3D');$('#tools').append(live);
+const profiles=document.createElement('select'),note=document.createElement('p');
+profiles.id='profiles';profiles.setAttribute('aria-label',en?'Windows and entry door':'Окна и входная дверь');
+(en?['Anthracite','White','Black']:['Антрацит','Белый','Чёрный']).forEach((name,i)=>profiles.add(new Option((en?'Frames · ':'Рамы · ')+name,i)));
+profiles.onchange=()=>{window.profileChoice=+profiles.value;window.restyle?.()};
+$('#tools').append(profiles);
+window.finishChoice=0;
+[base,...sets.map(a=>a[0])].forEach((name,i)=>live.add(new Option(name,String(i))));
+live.onchange=()=>{window.finishChoice=+live.value;window.restyle?.()};
+})();
+</script>
+<style>
+#pocket{display:grid;grid-template-columns:1fr 1fr;gap:4%;background:#efece1;padding:clamp(14px,3vw,38px);margin-top:24px;border-radius:16px;align-items:center}
+#pocket svg{display:block;width:100%;font:19px system-ui;fill:#173d34}
+#pocket label{display:flex;gap:10px;align-items:center;font:600 14px system-ui}
+#pocket input{flex:1;min-width:0;width:50%;accent-color:#194b40;height:40px}
+#pocket h3{font-size:clamp(23px,2.4vw,34px)}#pocket p{font-size:16px;line-height:1.5;margin:10px 0}
+@media(max-width:750px){#pocket{grid-template-columns:1fr;gap:14px}}
+</style>
+<script>
+(()=>{
+const t=(ru,en)=>document.documentElement.lang==='en'?en:ru;
+const box=document.createElement('div');box.id='pocket';
+document.querySelectorAll('#tour section')[4].append(box);
+box.innerHTML=`<div><svg viewBox="0 0 485 550" role="img" aria-label="${t('Дверь в разрезе','Pocket door cutaway')}">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#507566" stroke-width="1"/></pattern></defs>
+<rect x="37" y="56" width="410" height="424" rx="3" fill="#fafaf7"/><rect x="242" y="56" width="205" height="424" fill="#d4e1db"/>
+<path d="M37 480V56H447V480M12 480H470" stroke="#375145" fill="none" stroke-width="5"/>
+<path d="M47 72H434" stroke="#153b33" stroke-width="8"/>
+<path d="M60 72V41H118" stroke="#173d34" fill="none"/><text x="37" y="30">1 · ${t('Верхний рельс','Top rail')}</text>
+<text x="261" y="30">2 · ${t('Пенал','Wall pocket')}</text>
+<g id="panel-move">
+<rect x="43" y="95" width="201" height="380" rx="2" fill="#c89765" stroke="#82532d" stroke-width="2"/>
+<path d="M72 95V71M216 95V71" stroke="#33493e" stroke-width="6"/>
+<circle cx="72" cy="72" r="8" fill="#fff" stroke="#33493e" stroke-width="4"/><circle cx="216" cy="72" r="8" fill="#fff" stroke="#33493e" stroke-width="4"/>
+<rect x="55" y="275" width="9" height="32" rx="4" fill="#163e34"/><path d="M85 202H193M181 190L193 202L181 214" fill="none" stroke="#fff" stroke-width="3"/>
+</g>
+<rect x="242" y="83" width="205" height="394" fill="url(#hatch)" opacity=".58"/>
+<path d="M242 82V480" stroke="#375145" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M242 478V466H256V478" fill="#193f35"/><path d="M37 493V519M242 493V519M37 507H242" stroke="#173d34" stroke-width="1.5"/>
+<text id="openingWidth" text-anchor="middle" x="140" y="536"></text>
+<text x="263" y="511">3 · ${t('Флажок','Floor guide')}</text></svg>
+<label>${t('Закрыто','Closed')}<input type="range" min="0" max="100" value="60" aria-label="${t('Сдвинуть дверь','Slide the door')}">${t('Открыто','Open')}</label></div>
+<div><h3>${t('Дверь уходит в стену','A sliding pocket door')}</h3><p id="doorway"></p><p>${t('Двигайте ползунок. Две каретки катятся по верхнему рельсу. За съёмной планкой остаётся доступ к роликам и стопорам.','Move the slider. Two trolleys run on the overhead track. Removable trim conceals the rollers and stops for servicing.')}</p>
+<p>${t('Полотно с утопленной ручкой входит в кассету между двумя обшивками. В этой зоне не должно быть труб, розеток или сквозного крепежа мебели.','The panel and flush pull slide between two wall linings. Keep pipes, sockets and furniture fasteners clear of the pocket.')}</p>
+<p>${t('Внизу короткий флажок у края кармана удерживает дверь от раскачивания. В проходе нет рельса. Для санузла нужен замок с аварийным открыванием снаружи.','A short guide at the mouth of the pocket stabilises the panel. There is no track across the threshold. Specify a privacy latch with an external emergency release.')}</p>
+<small>${t('Схема условная. Монтажные размеры, чистый проход и толщину готовой стены сверяют с чертежом выбранной кассеты до сборки перегородки.','Concept only. Check the clear opening, finished wall thickness and installation dimensions against the selected pocket system before framing.')}</small></div>`;
+const range=box.querySelector('input');
+range.oninput=()=>box.querySelector('#panel-move').setAttribute('transform','translate('+range.value*1.99+' 0)');
+range.oninput();
+function update(){
+ const mm=side?720:700;
+ box.querySelector('#openingWidth').textContent=mm+t(' мм',' mm');
+ box.querySelector('#doorway').textContent=labels[side]+t('. Проём в модели ','. Model opening ')+mm+t(' мм. Перегородка 100 мм. ',' mm. Model partition 100 mm. ')+(side?t('Полотно задвигается за скамью у входа.','The door slides behind the entry bench.'):t('Полотно задвигается вправо вдоль коридора, если смотреть из прихожей в санузел.','From the hall, the door slides to the right along the corridor.'));
+}
+list.push(update);update()
+})();
+</script>
+</body></html>

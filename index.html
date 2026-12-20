@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#faf8f1">
+<title>D2I · Дом для двоих · Душ или ванна?</title>
+<meta name="description" content="Две планировки одного дома с террасой. Посмотрите, как живётся в каждой, и выберите свою.">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#faf8f1;--ink:#183d32;--soft:#4e645b;--line:#c9cfc2;--accent:#a14629;--serif:Georgia,'Times New Roman',serif;--margin:clamp(16px,4vw,70px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent;padding:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c36336;outline-offset:3px}
+.wrap{width:min(1370px,100% - 2 * var(--margin));margin:auto}
+header{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,.brand,.switch,.row,.steps,.bottom{display:flex;align-items:center}
+.bar,.row,.bottom{justify-content:space-between;gap:18px}
+.bar{min-height:79px}.brand{gap:13px;font:normal clamp(25px,2.5vw,38px)/1 var(--serif);letter-spacing:-.045em;margin:0}
+.brand svg{width:52px;color:var(--accent)}
+.switch{padding:4px;background:#e8ebe1;border-radius:32px;gap:2px}
+.switch button{min-height:42px;padding:7px 20px;border-radius:28px;font-weight:570;font-size:15px;}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}
+.switch button[aria-pressed=false]:hover{background:#d7dfd4}
+.intro{margin:18px 0 14px;font-size:15px;color:var(--soft)}.intro strong{font-weight:570;color:var(--ink)}
+figure{margin:0;min-width:0}
+.photo{display:block;width:100%;position:relative;overflow:hidden;background:#e1e4d8;cursor:zoom-in;border-radius:10px}
+.photo img{width:100%;display:block;height:auto;aspect-ratio:1.44;object-fit:cover;transition:transform .5s}
+#hero .photo img{aspect-ratio:1800/864;max-height:66vh;object-fit:contain}
+#hero{max-width:min(100%,137.5vh);margin:auto}
+#hero .photo{border-radius:16px}
+.photo:after{content:'⤢';position:absolute;bottom:12px;right:12px;border-radius:50%;width:33px;height:33px;background:#faf8f1ed;font:23px/31px system-ui;color:var(--ink);opacity:.94}
+@media(hover:hover){.photo:hover img{transform:scale(1.025)}}
+figcaption{padding-top:13px}h2,h3,p{margin:0}
+h2{font:normal clamp(32px,3.4vw,54px)/1.08 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h3{font:normal clamp(23px,1.95vw,31px)/1.16 var(--serif);letter-spacing:-.025em}
+figcaption p,.lead{font-size:16px;line-height:1.49;color:var(--soft);margin-top:7px}
+#hero figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:22px}#hero h3{font:570 17px/1.45 system-ui;letter-spacing:0}
+#hero p{margin:0;text-align:right;font-size:15px}
+section{margin-top:clamp(40px,5vw,79px);border-top:1px solid var(--line);padding-top:25px}
+.kicker{font-weight:650;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:25px}
+.grid.two{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}.full .photo img{aspect-ratio:1800/864}.full:first-child:not(.outdoor) .photo img,.summary .photo img{aspect-ratio:1800/790;object-fit:contain}
+.full figcaption{max-width:800px}
+#choice{margin-top:64px;background:#e9ede3;padding:52px 0 65px}
+#choice .lead{max-width:680px}
+.summary{gap:20px}.summary .photo{border:1px solid #c4ccbf}
+form{margin-top:24px;max-width:820px}fieldset{padding:0;border:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 25px}legend,label{font-size:16px;font-weight:550}
+legend{margin-bottom:8px}input{accent-color:var(--ink);margin:0 7px 0 0}
+textarea{display:block;width:100%;margin-top:16px;padding:14px;border-radius:10px;border:1px solid #95a69a;background:var(--paper);resize:vertical}
+form button{border-radius:40px;background:var(--ink);color:white;padding:12px 22px;font-size:16px;flex-shrink:0}
+form .row{margin-top:16px;justify-content:flex-start}#status{font-size:14px;color:var(--soft)}
+dialog{background:#12251f;color:#faf8f1;border:none;width:100%;height:100%;max-height:100%;max-width:100%;margin:0;padding:16px var(--margin) 24px}
+dialog[open]{display:flex;flex-direction:column;gap:16px}body:has(dialog[open]){overflow:hidden}
+dialog .switch{color:var(--ink);background:#f6f7f0}
+dialog .row{justify-content:center;position:relative}
+#close{position:absolute;right:0;font-size:32px;line-height:1}
+#big{display:block;flex:1;width:100%;min-height:0;object-fit:contain;touch-action:pan-y pinch-zoom}
+#detail{flex:1;max-width:850px}#detail p{color:#d3dfd4;margin:6px 0;font-size:16px}
+.steps{gap:15px;font-size:15px;font-variant-numeric:tabular-nums}.steps button,#close{width:44px;height:44px;border:1px solid #ffffff73;border-radius:50%}.steps button{font-size:22px}
+@media(max-width:830px){
+.bar{flex-direction:column;gap:10px;padding:12px 0}.brand svg{width:39px}
+.grid{gap:26px 15px}.intro{font-size:14px;align-items:start}.intro strong{flex-shrink:0}
+#hero figcaption{display:block}#hero p{text-align:left;margin-top:4px}
+figcaption p,.lead{font-size:15px}.bottom{flex-direction:column;align-items:stretch}.steps{justify-content:center}
+}
+@media(max-width:680px){
+.grid,.grid.two{grid-template-columns:1fr}.intro{flex-direction:column-reverse;gap:4px;margin:13px 0}.intro span{font-size:13px}
+.switch button{font-size:14px;min-height:39px;padding:7px 13px}.bar .switch{width:100%;max-width:365px}.bar button{flex:auto}
+#hero .photo{border-radius:9px}#hero h3{font-size:16px}
+.grid{margin-top:19px}section{padding-top:20px}figcaption{padding-top:10px}
+dialog{padding:12px}dialog .row{justify-content:flex-start}dialog .switch button{font-size:13px;padding-inline:10px}#close{width:38px;height:38px;font-size:25px}
+#choice{padding:32px 0}form .row{align-items:start;flex-direction:column;gap:10px}
+#detail{min-height:140px}.photo:after{width:27px;height:27px;font-size:19px;line-height:25px;right:8px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(orientation:landscape) and (max-height:510px) {
+ dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,34%);grid-template-rows:48px minmax(0,1fr);gap:8px 16px;padding:8px 14px}
+ dialog .row{grid-column:1/-1}#big{height:100%;min-width:0}.bottom{flex-direction:column;overflow:auto;gap:8px;align-items:stretch}#detail{min-height:auto}#detail p{font-size:14px}.steps{justify-content:center}
+ .bar{flex-direction:row;min-height:0;padding:6px 0}.brand{font-size:22px}.brand svg{display:none}.bar .switch{width:auto}.switch button{padding:5px 12px;font-size:13px;min-height:34px}
+}
+#hero{position:relative}
+#open3{position:absolute;z-index:2;left:16px;top:16px;display:flex;align-items:center;gap:9px;background:#173e33;color:white;padding:12px 21px;border-radius:32px;font-size:16px;font-weight:600;box-shadow:0 2px 10px #0002}#open3:hover{background:#225e4b}
+.lang{font-size:14px;font-weight:650;color:var(--ink);text-decoration:none;padding:10px 5px;border-bottom:2px solid #ad6143}.bar .switch{margin-left:auto}
+#orbit{background:#f8f7ef;color:var(--ink);padding:14px;gap:12px}
+#model{position:relative;min-height:0;flex:1;width:100%;border-radius:12px;overflow:hidden;background:#dee9e4}
+#model canvas{width:100%!important;height:100%!important;cursor:grab;touch-action:none;display:block;position:absolute;inset:0}
+#model canvas:active{cursor:grabbing}
+#loading{position:absolute;top:45%;left:10%;width:80%;text-align:center}
+#end3{position:absolute;right:0;width:40px;height:40px;border:1px solid #b6c9bf;border-radius:50%;font-size:27px;line-height:1}
+#orbit .switch{background:#e1e8dd}
+#tools{display:flex;justify-content:center;align-items:center;gap:6px}
+#tools button{padding:10px 16px;border-radius:30px;font:550 15px system-ui;background:#e6eade}
+#tools [aria-pressed=true]{background:var(--ink);color:white}
+#orbit p{font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:830px){.lang{position:absolute;right:var(--margin);top:8px;padding:5px 0}.bar .switch{margin-left:0}#open3{top:9px;left:8px;font-size:14px;padding:8px 12px}#orbit{padding:9px;gap:8px}#tools button{padding:10px 9px;font-size:13px}#tools{gap:3px;flex-wrap:wrap}#orbit .switch button{padding:8px 9px;font-size:13px}}
+@media(orientation:landscape) and (max-height:510px){#orbit[open]{display:flex;gap:5px;padding:4px}#orbit p{display:none}#tools button{font-size:13px;padding:6px 12px}.lang{position:static}}
+@media(max-width:359px){#orbit .switch button,#tools button{font-size:12px;padding:8px 6px}}
+</style><style>
+ .summary.grid{grid-template-columns:repeat(3,1fr)}
+ .switch button{padding-inline:13px}
+ #orbit #tools{gap:4px}
+ #fast{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+ #fast button{border-radius:10px;background:#e7ede3;padding:8px 12px;font:550 14px system-ui}
+ #fast button[aria-pressed=true]{background:#194739;color:white}
+ @media(max-width:860px){.summary.grid{grid-template-columns:1fr}#fast button{padding:6px;font-size:12px}.switch button,dialog .switch button,#orbit .switch button{font-size:12px;padding-inline:7px}dialog .row{justify-content:flex-start}#orbit .row{justify-content:flex-start}}
+ @media(max-width:450px),(max-height:510px){#fast{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;flex-shrink:0}#fast button{white-space:nowrap;min-height:32px}#orbit p{display:none}}
+ @media(max-width:370px){dialog .switch button,#orbit .switch button{font-size:11px;padding-inline:4px}#end3,#close{width:30px;height:30px}#orbit{padding-inline:5px}}
+ </style></head>
+<body><header><div class="wrap bar">
+<h1 class="brand"><svg aria-hidden="true" viewBox="0 0 62 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1 36h60M5 36V10L37 4v32M2 11l38-8M37 12l24 4M57 15v21M12 36V19h17v17M20 19v17M42 28h10M47 28v8"/></svg>Дом для двоих</h1>
+<div class="switch" role="group" aria-label="Выберите планировку"></div><a class="lang" href="en/index.html" lang="en" aria-label="English">EN</a></div></header>
+<main><div class="wrap">
+<div class="row intro"><span>Сравните один ракурс в двух домах. Нажмите на кадр, чтобы его увеличить.</span><strong>Дом 7 × 2,55 м · Терраса 7 × 2,45 м</strong></div>
+<div id="hero"><button id="open3" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1 22 7v10l-10 6-10-6V7zM2 7l10 6 10-6M12 13v10"/></svg>Дом в 3D</button></div><div id="tour"></div></div>
+<section id="choice"><div class="wrap"><div class="kicker">Сравните три плана</div>
+<h2>Где вам было бы удобнее жить вдвоём?</h2>
+<p class="lead">Представьте обычный день. Один из вас готовит, второй заходит с улицы. Где вы сможете свободнее разойтись? Что важнее лично для вас?</p>
+<div class="grid two summary"></div>
+<form><fieldset><legend>Мой выбор</legend>
+<label><input type="radio" name="choice" required value="А · Для двоих с душем">А · С душем</label><label><input type="radio" name="choice" value="Б · Ванна поперёк">Б · Ванна поперёк</label><label><input type="radio" name="choice" value="Б · Ванна вдоль">Б · Ванна вдоль</label><label><input type="radio" name="choice" value="Пока не могу выбрать">Пока не могу выбрать</label>
+</fieldset><textarea aria-label="Комментарий к выбору" rows="3" maxlength="1800" placeholder="Что решило бы выбор? Что хотелось бы изменить?"></textarea>
+<div class="row"><button type="submit">Скопировать отзыв</button><p id="status" role="status">Вставьте отзыв в переписку с автором. Страница ничего не отправляет.</p></div></form>
+</div></section></main>
+<dialog aria-label="Просмотр деталей"><div class="row"><div class="switch" role="group" aria-label="Выберите планировку"></div><button id="close" aria-label="Закрыть">×</button></div>
+<img id="big" alt=""><div class="bottom"><div id="detail" aria-live="polite"></div><div class="steps"><button id="prev" aria-label="Предыдущий кадр">←</button><span id="count"></span><button id="next" aria-label="Следующий кадр">→</button></div></div></dialog>
+<dialog id="orbit" aria-label="Дом в 3D"><div class="row"><div class="switch" role="group" aria-label="Выберите планировку"></div><button id="end3" aria-label="Закрыть">×</button></div>
+<div id="model"><span id="loading" role="status"></span></div>
+<div id="tools"><button data-mode>Снаружи</button><button data-mode>Терраса</button><button data-mode>Внутри</button><button id="season" aria-pressed="false">☀ Лето</button></div>
+<p>Потяните, чтобы повернуть дом. Масштаб меняется двумя пальцами или колёсиком. Нажмите на вид ещё раз, чтобы вернуться в начало.</p></dialog>
+<script>
+const $=s=>document.querySelector(s), dialog=$('dialog');
+const labels=["А · Душ", "Б · Поперёк", "Б · Вдоль"];
+const pages=[
+ ['hero',['Для двоих · Вход справа','Ванна поперёк · Вход ближе к центру'],['С террасы вы сразу попадаете в прихожую. Кухня и стол остаются слева.','Дверь сдвинута на 1,84 м к окну. Справа от входа санузел занимает весь торец.']],
+ ['storage','Шкаф на двоих','Между диваном и кухней помещается шкаф шириной 60 см. Под штангой стоит футляр с зеркалом. Нижний ящик с гладким фасадом отведён под чистую одежду.'],
+ ['ottoman','Диван днём','На длинной части шириной 90 см можно вытянуть ноги. Две подушки поддерживают спину, валик служит подлокотником. На ночь снимите все три и уберите с дивана перед раскладыванием кровати.'],
+ ['unfolded','Кровать ночью','У дальней подушки под окном есть мягкий карман для закрытого ноутбука до 360 × 250 × 25 мм. В 3D разложите кровать и нажмите «Куда убрать ноутбук». Перед складыванием выньте ноутбук.'],
+ ['plan','От кровати до входной двери',['Слева подиум, в центре кухня, справа санузел и коридор. Ночью можно дойти до душевой, не наступая на входной коврик.','Ванна занимает короткую стену справа. Из жилой зоны можно пройти в санузел по свободной полосе между кухней и ковриком.']],
+ [['hall','entry'],['Прихожая вдоль санузла','Скамья у двери'],['Ширина прохода по плану 87 см. Под скамьёй и пеналом два яруса для обуви, внизу есть поддон для мокрых пар.','Над скамьёй 68 × 33 см показан настенный блок шириной 680 мм. До заказа проверьте зазоры и крепление над дверным пеналом. В 3D нажмите «Прихожая», затем «Кондиционер» или «Пылесос».']],
+ [['cleaning','utility'],['Пенал у скамьи','Пенал за зеркалом'],['В отделении высотой 130 см хранится вертикальный пылесос. Рядом закреплена швабра, а веник и совок висят на дверце.','Напротив входа между кухней и санузлом стоит зеркальный шкаф шириной 48 см. За фасадом отсек высотой 130 см для пылесоса.']],
+ [['cupboards','sweep'],['Две антресоли','Второй ряд за пылесосом'],['Над крючками лежат шапки и перчатки. В соседнее отделение можно убрать тапочки и щётки для обуви.','Веник и совок закреплены на задней стенке. Чтобы их достать, придётся сначала снять пылесос.']],
+ ['kitchen','Кухня под окном','В основной отделке корпуса и фасады из ЛДСП EGGER W1000 ST9 «Белый премиум». Столешница 2020 × 625 мм и фартук в одном декоре Slotex e1 6035/SL «Мрамор серебристый». Рисунок условный.'],
+ ['fridge','Холодильник под столешницей','Встроенный холодильник оставляет свободным место для готовки. Запаса продуктов поместится меньше, чем в высокой модели.'],
+ ['meal',['Стол 80 × 72 см','Стол 70 × 72 см'],'Два складных стула стоят друг напротив друга. После еды столешницу можно сложить к стене под окном.'],
+ ['tabletop','Место за спинкой стула',['Когда оба сидят за столом, входная дверь и коврик остаются дальше по коридору. Слева рядом со стулом начинается подиум.','Край правого стула почти касается коврика. Когда кто-то приходит с улицы, удобнее задвинуть стул под стол.']],
+ [['bath','wet'],['Душ за стеклом','Ванна под высоким окном'],['В санузле 230 × 120 см раковина, унитаз и душ стоят в ряд. Бойлер над унитазом. Ближняя перегородка скрыта для обзора.','Чаша 180 × 70 см занимает короткую стену дома. Унитаз и раковина стоят друг напротив друга. Над унитазом установлен бойлер.']],
+ ['wash','Как открывается люк','Стирально-сушильная машина шириной 60 см стоит под раковиной. При открытом люке часть прохода занята.'],
+ [['wcStock','caddy'],['За зеркалом','У торца ванны'],['В шкафчике над раковиной хватит места для средств ухода и запасных рулонов бумаги.','У душа три полки с бортиками. Площадки по краям ванны шириной 18,5 см закрывают промежутки до стен.']],
+ ['map','Санузел сверху',['Перед унитазом около 60 см. Оцените, удобно ли проходить к душу мимо раковины.','Между унитазом и раковиной 97 см. В этой же зоне нужно стоять, когда выходишь из ванны.']],
+ [['evening','studio'],'Вечер за ноутбуком',['Можно разложить половину стола и отделить кровать шторой, если второй человек уже спит.','С открытой половиной стола можно работать у окна, оставив кровать разложенной. Рядом с рабочим местом находится вход.']],
+ ['vanity','Туалетный столик','На столе у окна раскрывается футляр с зеркалом. Футляр с косметикой хранится в шкафу под короткой одеждой. Под столом свободно.'],
+ ['organize','Над окном у кровати','Три фасада над окном и два сбоку. В углу неподвижная вставка 480 мм. В 3D выберите «Антресоли», чтобы открыть обе стороны.'],
+ ['deck','Под прозрачной крышей',['Навес из прозрачного монолитного поликарбоната. Диван слева от входа. С обеих лестниц можно пройти в дом, не обходя обеденный стол.','Под навесом из прозрачного монолитного поликарбоната диван стоит справа от двери. С боковой лестницы путь к входу идёт перед диваном.']],
+ ['mealout','Четыре кресла под навесом','Вокруг стола диаметром 100 см стоят четыре кресла с подлокотниками. Кресла развернуты по диагонали, чтобы их можно было отодвинуть. На сиденьях и спинках съёмные подушки.'],
+ ['buffet','Тумба под окном','Тумба шириной 102 см для подноса и посуды. Столешница ниже подоконника, на ней можно разложить приборы перед обедом.'],
+ ['lounge','Диван с видом на сад','Диван шириной 162 см рассчитан на двоих. В основании два ящика для хранения. На зиму сухие подушки лучше убрать в дом.'],
+ ['winter','Терраса зимой','С трёх сторон прозрачные мягкие окна из ПВХ. У каждой лестницы проход на молниях. При косом дожде закройте наветренную сторону. На зиму накройте сухую мебель чехлами и расчищайте входы от снега. Терраса остаётся холодной, полной герметичности у полотен нет.'],
+ ['pullAway','Стол внутри шкафа','Вместо верхнего ящика можно заказать выдвижной стол. Здесь обе секции спрятаны за белым фасадом под штангой. Стол у окна сложен.'],
+ ['pullMeal','Выдвинуть к ужину','Две секции и откидная опора образуют стол 100 × 52,6 см. Два человека сидят рядом. До стены у окна остаётся 57 см до отделки, поэтому проход к дивану узкий.'],
+ ['pullWork','Тот же стол для работы','Для ноутбука достаточно одного стула. После работы уберите технику и сложите стол, чтобы снова открыть доступ к нижним ящикам.'],
+ ['lapDesk','С ноутбуком на диване','Стол 80 × 48 см стоит на подиуме перед коротким сиденьем. Вставка под ноутбук фиксируется на 0°, 8°, 14° или 20°. Место для мыши остаётся ровным.'],
+ ['lapShelf','Куда убрать столик','Сложите обе опоры внутрь. Под полкой телевизора есть вертикальная ниша с нижним бортиком и двумя фиксаторами.'],
+ ['porch','Вернулись с прогулки','Два крючка для курток, два зонта со своим поддоном и решётка для одной пары обуви. Над ботинками висит съёмник. Положите его на настил, наступите на основание и подцепите пятку второго сапога выемкой.'],
+ ['mesh','Летом с сеткой','Вместо ПВХ можно натянуть сетку по наружной стороне стоек. На обоих входах по две мягкие створки. В центральный шов вшиты магниты, в нижнюю кромку каждой половинки — гибкий утяжелитель. Створки смыкаются за спиной. В режиме 3D нажимайте кнопку сезона для смены открытой террасы, зимних полотен и сетки.'],
+ ['stair','Отдельные поручни','Стойки крепятся к боковым балкам лестницы. Лестница снимается вместе с поручнями, независимо от колонн навеса.'],
+ ['roofshot','Дом и разборный навес','Светлая кровля дома в пределах ширины стен. Прозрачный навес стоит на двух рядах опор. Для перевозки террасу разбирают отдельно. Сечения, узлы, снеговые нагрузки и транспортный габарит требуют расчёта.'],
+ ['snow',['Снег в Рузе · день','Снег в Рузе · сумерки'],'Художественная визуализация по 3D-модели. Крыльцо и дорожки расчищены. Фурнитура, покрытие крыши и детали мебели на иллюстрации могут отличаться от проекта.'],
+ ['sun','Терраса летом · визуализация','Вид в лесу с открытыми боковинами. Сверяйте конструкцию, мебель и габариты по 3D-модели.']
+,
+[["basket", "hamper"], "Куда складывать бельё", ["Плоская съёмная корзина 46 × 8 × 55 см висит напротив унитаза. Чтобы её снять, приподнимите за ручку и потяните к себе.", "Съёмная корзина 170 × 420 × 590 мм стоит сбоку от раковины. Доставайте за две ручки вверх. Возле зеркала два крючка. В ящик гардероба можно убрать запас чистого белья."]],
+["realottoman", "Дневной свет у дивана", "Эскиз ранней отделки с деревом. Фактура обивки и оттенки дерева показаны ориентировочно."],
+["realkitchen", "Кухня в утреннем свете", "Эскиз ранней отделки с деревом. Для размеров и расположения техники смотрите модель."],
+["realbed", "Кровать в разложенном виде", "Длинный край кровати параллелен ящикам подиума. Слева телевизор, у дальней подушки — карман для ноутбука. Визуализация."]];
+const order=[0,36,38,37,1,2,3,4,5,6,7,8,9,10,11,24,25,26,12,13,14,15,35,16,17,18,27,28,19,20,21,22,29,31,30,32,34,23,33];let side=0,frame=0;
+const pick=(v,s)=>Array.isArray(v)?(v[s]??v[1]):v;
+function entry(i,s){
+ const alt=window.inColour?.(i,s);if(alt)return alt;
+ let [name,title,desc]=pages[i].map(v=>pick(v,s));
+ if(s===2){
+  const changes={"0": ["Ванна вдоль · вход ближе к центру", "Вход и терраса такие же, как в варианте с поперечной ванной. Сравните санузел сверху."], "12": ["Ванна вдоль стены", "Ванна 1800 × 700 мм напротив раковины и унитаза. Из 1820 мм по длине остаётся всего 20 мм. До заказа проверьте размер между отделанными стенами."], "14": ["Бойлер над унитазом", "Защищённый от брызг запас бумаги храните за зеркалом. Под рукой держатель рулона, гигиенический душ и ёршик. Оставьте доступ к арматуре."], "15": ["Санузел сверху", "От края чаши до унитаза по модели 870 мм. Корзина вынесена в угол у раковины и не занимает этот проход."]};if(changes[i])[title,desc]=changes[i];
+  if(i===14)name='heater'
+ }
+ const prefix=i>=36?'a-':s===2&&[4,12,13,14,15,35].includes(i)?'c-':s?'b-':'a-';
+ return ['views/'+prefix+name+'.webp',title,desc]
+}
+const list=[],switches=document.querySelectorAll('.switch');
+function figure(i,fixed){
+ const node=document.createElement('figure');
+ if([4,19,23,33,34].includes(i)&&fixed==null)node.className=i===4?'full':'full outdoor';
+ node.innerHTML='<button class="photo" type="button"><img alt=""></button><figcaption><h3></h3><p></p></figcaption>';
+ const img=node.querySelector('img'),button=node.firstChild;
+ if(i>0){img.loading='lazy';img.decoding='async'}
+ if(!i)img.fetchPriority='high';
+ button.onclick=()=>{frame=i;if(fixed!=null)select(fixed);show();dialog.showModal();$('#close').focus({preventScroll:true})};
+ list.push(()=>{const s=fixed??side,[src,t,d]=entry(i,s);
+ const title=fixed==null?t:labels[s];
+ img.src=src;img.alt=t;button.setAttribute('aria-label','Увеличить · '+title);
+ node.querySelector('h3').textContent=title;node.querySelector('p').textContent=d});
+ return node
+}
+$('#hero').append(figure(0));
+for(const [n,heading,ids] of [
+ ["Визуализации", "Дом при дневном свете", [36, 38, 37]],
+ ['01 · Жилая зона','От дивана до кровати',[1,2,3]],
+ ['02 · Планировка','Прихожая и хранение вещей',[4,5,6,7]],
+ ['03 · Кухня','Готовить и ужинать вместе',[8,9,10,11,24,25,26]],
+ ['04 · Санузел','Душ, ванна и стирка',[12,13,14,15,35]],
+ ['05 · Личное пространство','Уголок у окна',[16,17,18,27,28]],
+ ['06 · Терраса','Обед на четверых и отдых в саду',[19,20,21,22,29,31,30,32,34,23,33]]
+]){
+ const section=document.createElement('section');
+ section.innerHTML='<div class="kicker">'+n+'</div><h2>'+heading+'</h2><div class="grid '+(ids.length%2===0&&ids[0]!==4?'two':'')+'"></div>';
+ ids.forEach(i=>section.lastChild.append(figure(i)));
+ $('#tour').append(section)
+}
+$('.summary').append(figure(4,0),figure(4,1),figure(4,2));
+function select(s){
+ const anchor=dialog.open?null:list.length&&Array.from(document.querySelectorAll('main figure')).find(f=>f.getBoundingClientRect().bottom>innerHeight*.42);
+ const top=anchor?.getBoundingClientRect().top;
+ side=s;window.changeHouse?.(s);
+ switches.forEach(group=>[...group.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s))));
+ list.forEach(render=>render());
+ if(dialog.open)show();
+ if(anchor&&scrollY>170)scrollBy(0,anchor.getBoundingClientRect().top-top)
+}
+switches.forEach(group=>labels.forEach((label,s)=>{
+ const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>select(s);group.append(btn)
+}));
+select(0);
+function show(){
+ const [src,title,desc]=entry(frame,side);
+ $('#big').src=src;$('#big').alt=title;
+ $('#detail').innerHTML='<h3>'+title+'</h3><p>'+desc+'</p>';
+ $('#count').textContent=(order.indexOf(frame)+1)+' / '+pages.length
+}
+function step(dir){frame=order[(order.indexOf(frame)+pages.length+dir)%pages.length];show()}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').onclick=()=>dialog.close();
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+let start;
+$('#big').ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+$('#big').ontouchend=e=>{if(!start||visualViewport?.scale>1)return;const x=start.clientX-e.changedTouches[0].clientX,y=start.clientY-e.changedTouches[0].clientY;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.35)step(Math.sign(x));start=null};
+const form=$('form'),statusLine=$('#status'),note=$('textarea');
+const initial=statusLine.textContent;
+form.oninput=()=>{statusLine.textContent=initial;$('#manual')?.remove()};
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const value='Дом для двоих. Мой выбор — '+new FormData(form).get('choice')+'.'+(note.value.trim()?'\n'+note.value.trim():'');
+ try{await navigator.clipboard.writeText(value);statusLine.textContent='Скопировано. Вставьте отзыв в сообщение автору.'}
+ catch{let manual=$('#manual')||document.createElement('textarea');manual.id='manual';manual.readOnly=true;manual.setAttribute('aria-label','Текст для копирования');manual.value=value;form.append(manual);manual.select();statusLine.textContent='Скопируйте выделенный текст и отправьте автору.'}
+}
+</script><script src="model/tour.js"></script><style>
+#colours,#colours>div,#finishbar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+#colours{padding:2px 0 16px;gap:10px;font:600 15px/1.3 system-ui}
+#colours button,#finishbar button,#liveFinish,#profiles{display:inline-flex;align-items:center;font:500 14px/1.3 system-ui;gap:7px;border:1px solid #c8d3cb;border-radius:50px;padding:9px 12px;color:#184438;background:#faf9f4}
+#colours button[aria-pressed=true],#finishbar button[aria-pressed=true],#colours button:hover{background:#184438;color:white}
+#colours i{width:19px;height:19px;border-radius:50%;box-shadow:inset 0 0 0 1px #2222}
+#materials{max-width:min(100%,137.5vh);margin:10px auto;padding:13px 18px;background:#eef1e8;border-radius:12px;font:15px/1.4 system-ui}
+#materials summary{cursor:pointer;font-weight:600}
+#materials dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:14px;margin-top:16px}
+#materials dt{font-size:13px;color:#607065}#materials dd{margin:4px 0}
+#finishbar[hidden],#materials[hidden]{display:none}
+#finishbar{margin:0 auto 14px}
+#liveFinish,#profiles{padding:8px;max-width:190px}
+#tools{flex-wrap:wrap}#profiles{font:500 13px system-ui;border-radius:20px;background:#faf9f4;border:1px solid #c8d3cb;color:#184438;padding:7px;max-width:168px}#profileNote{font-size:14px;line-height:1.45;color:#426056;margin:12px auto 16px;max-width:min(100%,137.5vh)}
+@media(max-width:700px){#colours button,#finishbar button{font-size:12px;padding:7px;gap:5px}#colours>div,#finishbar{gap:5px}#colours i{width:16px;height:16px}#colours{gap:7px;padding-bottom:10px}#liveFinish,#profiles{font-size:12px;max-width:145px}}
+</style>
+<script>
+(()=>{
+const [sets,keys,views]=[[["Лён и дуб", "Grand Line С8 А Satin 0,5 · RAL 9003 · арт. 80358", "W1000 ST9 · белый премиум / H3157 ST12 · дуб Винченца", "H3157 ST12", "H3157 ST12 · дуб Винченца", "Austin 13 winter moss / 09 rust", "RAL 9010", "RAL 9003"], ["Тёплый белый", "Grand Line С8 А Satin 0,5 · RAL 9003 · арт. 80358 / С8 ПЭ 0,5 · RAL 7004 · код 00000002718", "W1000 ST9 · белый премиум / W1000 ST9 · белый премиум", "H3157 ST12", "W1000 ST9 · белый премиум", "Austin 02 beige / 04 stone", "RAL 9016", "RAL 9002"], ["Сосновый бор", "Grand Line С8 А Satin 0,5 · RAL 9003 · арт. 80358 / С8 0,5 · RAL 6005 · N9141, образец", "W1000 ST9 · белый премиум / U604 ST9 · тростниковый зелёный", "H1180 ST37", "U604 ST9 · тростниковый зелёный", "Austin 03 antelope / 13 winter moss", "RAL 1013", "RAL 6005"], ["Орех и графит", "С8 ПЭ 0,5 · RAL 7004 · код 00000002718 / С8 0,5 · RAL 7024 · арт. 36925", "U702 ST9 · кашемировый серый / МДФ 18 мм · эмаль RAL 7024 · 10 GU", "F186 ST9", "H1714 ST19 · орех Линкольн", "Austin 18 grey / 10 golden yellow", "RAL 9002", "RAL 7024"], ["Обожжённая глина", "С8 0,5 · RAL 1015 · арт. 322564 / Stynergy С8 B CORUNDUM50 0,50 · RAL 8004 · ST-00016011", "W1000 ST9 · белый премиум / U335 ST9 · ржаво-красный", "H1180 ST37", "H1180 ST37 · дуб Галифакс натуральный", "Austin 09 rust / 01 ivory", "RAL 1013", "RAL 8004"], ["Озеро", "Grand Line С8 А Satin 0,5 · RAL 9003 · арт. 80358 / С8 0,5 · RAL 5005 · арт. 57561", "W1000 ST9 · белый премиум / U504 ST9 · тирольский синий", "H3157 ST12", "W1000 ST9 · белый премиум", "Austin 15 deep blue / 10 golden yellow", "RAL 9016", "RAL 5008"]], ["Сталь фасада", "Кухня EGGER · верх / низ", "Декор HPL", "Панель за диваном", "Диван и подушки", "Краска стен", "Акцент снаружи"], ["Фасад", "Гостиная", "Кухня", "Рама навеса"]],en=document.documentElement.lang==='en';
+const base=en?'White & marble':'Белый и мрамор';
+const live=document.createElement('select');live.id='liveFinish';live.setAttribute('aria-label',en?'3D finishes':'Отделка в 3D');$('#tools').append(live);
+const profiles=document.createElement('select'),note=document.createElement('p');
+profiles.id='profiles';profiles.setAttribute('aria-label',en?'Windows and entry door':'Окна и входная дверь');
+(en?['Anthracite','White','Black']:['Антрацит','Белый','Чёрный']).forEach((name,i)=>profiles.add(new Option((en?'Frames · ':'Рамы · ')+name,i)));
+profiles.onchange=()=>{window.profileChoice=+profiles.value;window.restyle?.()};
+$('#tools').append(profiles);
+window.finishChoice=0;
+[base,...sets.map(a=>a[0])].forEach((name,i)=>live.add(new Option(name,String(i))));
+live.onchange=()=>{window.finishChoice=+live.value;window.restyle?.()};
+})();
+</script>
+<style>
+#pocket{display:grid;grid-template-columns:1fr 1fr;gap:4%;background:#efece1;padding:clamp(14px,3vw,38px);margin-top:24px;border-radius:16px;align-items:center}
+#pocket svg{display:block;width:100%;font:19px system-ui;fill:#173d34}
+#pocket label{display:flex;gap:10px;align-items:center;font:600 14px system-ui}
+#pocket input{flex:1;min-width:0;width:50%;accent-color:#194b40;height:40px}
+#pocket h3{font-size:clamp(23px,2.4vw,34px)}#pocket p{font-size:16px;line-height:1.5;margin:10px 0}
+@media(max-width:750px){#pocket{grid-template-columns:1fr;gap:14px}}
+</style>
+<script>
+(()=>{
+const t=(ru,en)=>document.documentElement.lang==='en'?en:ru;
+const box=document.createElement('div');box.id='pocket';
+document.querySelectorAll('#tour section')[4].append(box);
+box.innerHTML=`<div><svg viewBox="0 0 485 550" role="img" aria-label="${t('Дверь в разрезе','Pocket door cutaway')}">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#507566" stroke-width="1"/></pattern></defs>
+<rect x="37" y="56" width="410" height="424" rx="3" fill="#fafaf7"/><rect x="242" y="56" width="205" height="424" fill="#d4e1db"/>
+<path d="M37 480V56H447V480M12 480H470" stroke="#375145" fill="none" stroke-width="5"/>
+<path d="M47 72H434" stroke="#153b33" stroke-width="8"/>
+<path d="M60 72V41H118" stroke="#173d34" fill="none"/><text x="37" y="30">1 · ${t('Верхний рельс','Top rail')}</text>
+<text x="261" y="30">2 · ${t('Пенал','Wall pocket')}</text>
+<g id="panel-move">
+<rect x="43" y="95" width="201" height="380" rx="2" fill="#c89765" stroke="#82532d" stroke-width="2"/>
+<path d="M72 95V71M216 95V71" stroke="#33493e" stroke-width="6"/>
+<circle cx="72" cy="72" r="8" fill="#fff" stroke="#33493e" stroke-width="4"/><circle cx="216" cy="72" r="8" fill="#fff" stroke="#33493e" stroke-width="4"/>
+<rect x="55" y="275" width="9" height="32" rx="4" fill="#163e34"/><path d="M85 202H193M181 190L193 202L181 214" fill="none" stroke="#fff" stroke-width="3"/>
+</g>
+<rect x="242" y="83" width="205" height="394" fill="url(#hatch)" opacity=".58"/>
+<path d="M242 82V480" stroke="#375145" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M242 478V466H256V478" fill="#193f35"/><path d="M37 493V519M242 493V519M37 507H242" stroke="#173d34" stroke-width="1.5"/>
+<text id="openingWidth" text-anchor="middle" x="140" y="536"></text>
+<text x="263" y="511">3 · ${t('Флажок','Floor guide')}</text></svg>
+<label>${t('Закрыто','Closed')}<input type="range" min="0" max="100" value="60" aria-label="${t('Сдвинуть дверь','Slide the door')}">${t('Открыто','Open')}</label></div>
+<div><h3>${t('Дверь уходит в стену','A sliding pocket door')}</h3><p id="doorway"></p><p>${t('Двигайте ползунок. Две каретки катятся по верхнему рельсу. За съёмной планкой остаётся доступ к роликам и стопорам.','Move the slider. Two trolleys run on the overhead track. Removable trim conceals the rollers and stops for servicing.')}</p>
+<p>${t('Полотно с утопленной ручкой входит в кассету между двумя обшивками. В этой зоне не должно быть труб, розеток или сквозного крепежа мебели.','The panel and flush pull slide between two wall linings. Keep pipes, sockets and furniture fasteners clear of the pocket.')}</p>
+<p>${t('Внизу короткий флажок у края кармана удерживает дверь от раскачивания. В проходе нет рельса. Для санузла нужен замок с аварийным открыванием снаружи.','A short guide at the mouth of the pocket stabilises the panel. There is no track across the threshold. Specify a privacy latch with an external emergency release.')}</p>
+<small>${t('Схема условная. Монтажные размеры, чистый проход и толщину готовой стены сверяют с чертежом выбранной кассеты до сборки перегородки.','Concept only. Check the clear opening, finished wall thickness and installation dimensions against the selected pocket system before framing.')}</small></div>`;
+const range=box.querySelector('input');
+range.oninput=()=>box.querySelector('#panel-move').setAttribute('transform','translate('+range.value*1.99+' 0)');
+range.oninput();
+function update(){
+ const mm=side?720:700;
+ box.querySelector('#openingWidth').textContent=mm+t(' мм',' mm');
+ box.querySelector('#doorway').textContent=labels[side]+t('. Проём в модели ','. Model opening ')+mm+t(' мм. Перегородка 100 мм. ',' mm. Model partition 100 mm. ')+(side?t('Полотно задвигается за скамью у входа.','The door slides behind the entry bench.'):t('Полотно задвигается вправо вдоль коридора, если смотреть из прихожей в санузел.','From the hall, the door slides to the right along the corridor.'));
+}
+list.push(update);update()
+})();
+</script>
+</body></html>
