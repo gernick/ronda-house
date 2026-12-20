@@ -6,7 +6,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
  const pending=new Map(),scenes={};
  function load(name){
    if(!pending.has(name))pending.set(name,new Promise((resolve,reject)=>{
-    const script=document.createElement('script');script.onload=resolve;script.onerror=reject;script.src='model/'+name+'.js?v=lights1';document.head.append(script)
+    const script=document.createElement('script');script.onload=resolve;script.onerror=reject;script.src='model/'+name+'.js?v=porch8';document.head.append(script)
    }));
    return pending.get(name)
  }
@@ -151,7 +151,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
  [1030,920,3545,1160,1740,1300,.89,.30,0],
  [5530,1010,3340,1220,1720,1070,.86,.26,0],
  [3350,550,3040,900,1400,1000,.38,.31,.12],
- [3310,-270,5290,1030,480,760,.75,.68,.62],
+ [3390,-270,5290,1270,480,760,.75,.68,.62],
  [7310,-270,3880,700,500,740,.75,.68,.62]
  ];
  const markers=[[-850,600],[-850,2080],[7500,715],[7500,2310],[1350,-800],[5360,-800]];
@@ -200,7 +200,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
    block('pathLight',x-62,-220,z-62,124,36,124,false)
   }
   for(let i=0;i<3;i++){
-   block('stairLight',2510,-239-150*i,5119.5+i*320,1600,11,2,true);
+   block('stairLight',2365,-239-150*i,5119.5+i*320,2050,11,2,true);
    block('stairLight',7123+i*320,-239-150*i,3380,2,11,1000,true)
   }
  }
