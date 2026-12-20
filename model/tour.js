@@ -89,39 +89,9 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
  selectLight.id='lightScene';selectLight.setAttribute('aria-label',local('Сценарий света','Lighting scene'));
  (en?['Day','Evening','Work','Night']:['День','Вечер','Работа','Ночь']).forEach((name,i)=>selectLight.add(new Option(name,levels[i])));
  document.getElementById('season').after(selectLight);
- const lighting=document.createElement('section');lighting.id='lighting';
- lighting.innerHTML='<div><h3>'+local('Дом после заката','After sunset')+'</h3><p>'+local('Тёплая терраса, рабочий свет и тихий путь в санузел. Меняйте свет в любом ракурсе.','Switch between terrace dining, focused work and a quiet route to the bathroom from any angle.')+'</p></div><button type="button">'+local('Вечер в 3D','Evening in 3D')+'</button>';
- const guide=document.createElement('details');lighting.append(guide);
- guide.innerHTML='<summary>'+local('Где расположены светильники','Lighting by area')+'</summary><dl></dl>';
- for(const [title,desc] of (en?[
- ['Terrace · 2700 K','Two recessed lines below the beams face the table and sofa. Dim them separately to avoid reflections in the winter screens. Keep the clear roof unlit.'],
- ['Arrival · 2200–2700 K','Shielded strips beneath the edges of both stairways and low path lights around the ends. Use a dusk sensor with a timer and local motion boost. Leave the rear boundary dark.'],
- ['Living room · 2700 K','Separate reading lights and a dimmable dining light. For films, switch off the overhead light and leave the soft glow behind the TV.'],
- ['Work · 3500 K','A continuous diffused strip beneath the wall cabinets lights the counter. The dining table has its own task circuit. Choose colour rendering Ra 90 or higher.'],
- ['Night · 2200 K','A low light below the platform and along the kitchen plinth leads to the bathroom. A low sensor by the bed triggers a gradual fade. Leave the bedroom ceiling off.'],
- ['Control','Master off at the exit and a night switch reachable from bed. Keep manual overrides independent of Wi-Fi. The scene shows intent. Confirm light levels, glare, wet-area suitability and installation before ordering.']
- ]:[
- ['Терраса · 2700 К','Две скрытые линии снизу балок освещают стол и диван. Яркость регулируется отдельно, чтобы зимой свет не отражался в мягких окнах. Прозрачную крышу оставляем чистой.'],
- ['Подходы · 2200–2700 К','На обеих лестницах свет направлен вниз из-под кромок ступеней. У торцов и сзади стоят низкие светильники с козырьком. По сумеркам включается таймер, при движении свет становится ярче. Забор оставляем в тени.'],
- ['Гостиная · 2700 К','У каждого своё бра для чтения. Яркость над столом регулируется отдельно. Во время кино можно убрать верхний свет и оставить мягкую подсветку за телевизором.'],
- ['Работа · 3500 К','Под верхними шкафами непрерывная линия с рассеивателем у передней кромки. Свет на обеденном столе включается отдельно от кухни. Для обеих зон выбираем Ra от 90.'],
- ['Ночь · 2200 К','Свет у края подиума и в цоколе кухни ведёт в санузел. Низкий датчик у кровати включает плавную подсветку, потолок остаётся тёмным.'],
- ['Управление','У выхода — общее выключение, у кровати — клавиша ночного света. Ручное управление должно работать без Wi-Fi. Визуализация условная. Перед заказом проверить освещённость, блики, защиту от влаги и схему монтажа.']
- ])){
-  const wrap=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=title;dd.textContent=desc;wrap.append(dt,dd);guide.querySelector('dl').append(wrap)
- }
- document.getElementById('hero').after(lighting);
  style.textContent+=`
- #lighting{margin:18px auto 24px;max-width:min(100%,137.5vh);padding:20px clamp(16px,2vw,26px);border-radius:16px;background:#203c36;color:#fffaf0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 22px}
- #lighting h3{font:500 26px Georgia,serif;color:#fff5dc;margin:0}
- #lighting p,#lighting dd{font:400 15px/1.45 system-ui;color:#e0ebe5;margin:5px 0}
- #lighting button{cursor:pointer;font:600 15px system-ui;padding:12px 20px;border-radius:30px;background:#f6d9a8;color:#203c36;border:none}
- #lighting details{grid-column:1/-1;padding-top:12px;border-top:1px solid #ffffff30}
- #lighting summary{font:500 14px system-ui;cursor:pointer;color:#f5e7ca}
- #lighting dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px 30px;margin:20px 0 0}
- #lighting dt{font:600 15px system-ui;color:#ffdda4}
  #tools #lightScene{font:600 14px system-ui;color:#634318;background:#fff3da;border:1px solid #c8a566;border-radius:20px;padding:8px}
- @media(max-width:610px){#lighting{grid-template-columns:1fr}#lighting button{justify-self:start}#tools #lightScene{font-size:12px;padding:6px}}
+ @media(max-width:610px){#tools #lightScene{font-size:12px;padding:6px}}
  @media(max-width:510px),(max-height:510px){#orbit #tools{display:flex;flex-wrap:nowrap;overflow:auto;justify-content:flex-start;width:100%;flex-shrink:0;padding:2px}#tools>*{flex-shrink:0}#orbit #tools #lightScene{order:-1}#orbit #tools button{font-size:12px;padding:8px 7px;white-space:nowrap}}
  `;
  style.textContent+=`
@@ -133,7 +103,6 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
  `;
  const sceneLight={value:0};
  selectLight.onchange=()=>{state.light=selectLight.value;sceneLight.value=levels.indexOf(state.light);if(service==='sign')menu();display()};
- lighting.querySelector('button').onclick=()=>{selectLight.value='cozy';selectLight.onchange();document.getElementById('open3').click()};
  // Pools are keyed to the actual positions of table, sofa, entry and platforms.
  const pools=[
  // centre, fall-off radii, evening, work, night
@@ -532,7 +501,11 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
   }catch(e){console.error(e);msg.textContent=en?'The 3D view could not load. Reopen the page in a recent browser.':'Модель не загрузилась. Откройте страницу в современном браузере.'}
  }
  window.changeHouse=s=>{if(modal.open&&s!==active||modal.open&&!msg.hidden)view(s)};
- document.getElementById('open3').onclick=()=>{modal.showModal();resize();preset(0);view(side)};
+ document.getElementById('open3').onclick=()=>{
+  // Start each new visit in natural light, even when the last visit ended at night.
+  selectLight.value=state.light='day';sceneLight.value=0;
+  modal.showModal();resize();preset(0);view(side)
+ };
  document.getElementById('end3').onclick=()=>modal.close();
  modal.querySelectorAll('[data-mode]').forEach((btn,i)=>btn.onclick=()=>preset(i));
  document.getElementById('season').onclick=e=>{
