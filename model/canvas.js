@@ -176,7 +176,7 @@ class InteriorRenderer {
      out[p+1]=((rgb>>8)&255)*light*(base+neutral*.98+warm*.77);
      out[p+2]=(rgb&255)*light*(base+neutral*.94+warm*.53);
     }
-    if(lighting==='cozy'&&Z>2350&&Z<2362){
+    if(lighting==='cozy'&&Z>(scene.userData.signZ-10)&&Z<(scene.userData.signZ+2)){
      const u=Math.floor(X-scene.userData.left+100),v=Math.floor(1870-Y);
      if(u>=0&&u<1200&&v>=0&&v<610){const f=scene.userData.halo[(v*1200+u)*4+3];out[p]+=f;out[p+1]+=.60*f;out[p+2]+=.22*f}
     }

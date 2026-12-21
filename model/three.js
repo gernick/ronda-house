@@ -497,7 +497,7 @@ THE SOFTWARE.
 				rotateEnd.set( event.clientX, event.clientY );
 				rotateDelta.subVectors( rotateEnd, rotateStart ).multiplyScalar( scope.rotateSpeed );
 				const element = scope.domElement;
-				rotateLeft( 2 * Math.PI * rotateDelta.x / element.clientHeight ); // yes, height
+				rotateLeft( 2 * Math.PI * (window.entryDirection || 1) * rotateDelta.x / element.clientHeight ); // yes, height
 
 				rotateUp( 2 * Math.PI * rotateDelta.y / element.clientHeight );
 				rotateStart.copy( rotateEnd );
@@ -529,7 +529,7 @@ THE SOFTWARE.
 
 				panEnd.set( event.clientX, event.clientY );
 				panDelta.subVectors( panEnd, panStart ).multiplyScalar( scope.panSpeed );
-				pan( panDelta.x, panDelta.y );
+				pan( (window.entryDirection || 1) * panDelta.x, panDelta.y );
 				panStart.copy( panEnd );
 				scope.update();
 
@@ -663,7 +663,7 @@ THE SOFTWARE.
 
 				rotateDelta.subVectors( rotateEnd, rotateStart ).multiplyScalar( scope.rotateSpeed );
 				const element = scope.domElement;
-				rotateLeft( 2 * Math.PI * rotateDelta.x / element.clientHeight ); // yes, height
+				rotateLeft( 2 * Math.PI * (window.entryDirection || 1) * rotateDelta.x / element.clientHeight ); // yes, height
 
 				rotateUp( 2 * Math.PI * rotateDelta.y / element.clientHeight );
 				rotateStart.copy( rotateEnd );
@@ -685,7 +685,7 @@ THE SOFTWARE.
 				}
 
 				panDelta.subVectors( panEnd, panStart ).multiplyScalar( scope.panSpeed );
-				pan( panDelta.x, panDelta.y );
+				pan( (window.entryDirection || 1) * panDelta.x, panDelta.y );
 				panStart.copy( panEnd );
 
 			}

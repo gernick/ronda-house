@@ -6,7 +6,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
  const pending=new Map(),scenes={};
  function load(name){
    if(!pending.has(name))pending.set(name,new Promise((resolve,reject)=>{
-    const script=document.createElement('script');script.onload=resolve;script.onerror=reject;script.src='model/'+name+'.js?v=porch8';document.head.append(script)
+    const script=document.createElement('script');script.onload=resolve;script.onerror=reject;script.src='model/'+name+'.js?v=entry12';document.head.append(script)
    }));
    return pending.get(name)
  }
@@ -202,9 +202,21 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
   pen.fillStyle='white';pen.shadowColor='#fff';pen.shadowBlur=35;pen.fill('evenodd');pen.shadowBlur=12;pen.fill('evenodd')
  }
  let mapHalo,openCorner=false;
+ const flipped=document.createElement('canvas');flipped.width=1200;flipped.height=610;
+ const reflected=flipped.getContext('2d');reflected.translate(1200,0);reflected.scale(-1,1);reflected.drawImage(halo,0,0);
+ const pixels=[pen,reflected].map(ctx=>ctx.getImageData(0,0,1200,610).data);
+ window.refreshOrientation=()=>{
+  if(!scene)return;
+  const sign=scene.getObjectByName('ronda');
+  sign.scale.x=mirrored?-1:1;sign.position.x=scene.userData.left+(mirrored?1000:0);
+  scene.userData.halo=pixels[+mirrored];
+  mapHalo.image=mirrored?flipped:halo;mapHalo.needsUpdate=true;
+  if(!gl)renderer.cache.delete(sign);
+  display()
+ };
  function mount(s,key){
   const left=(key==='a'||key==='d')?3540:5280;
-  s.userData.left=left;s.userData.halo=pen.getImageData(0,0,1200,610).data;
+  s.userData.signZ=key==='d'?2305:2360;s.userData.left=left;s.userData.halo=pen.getImageData(0,0,1200,610).data;
   if(!mapHalo){mapHalo=new THREE.CanvasTexture(halo);mapHalo.flipY=false}
   const m=s.getObjectByName('walls').material;
   const orig=m.onBeforeCompile;
@@ -252,8 +264,26 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
   const b=document.createElement('button');b.dataset.scene=key;b.textContent=title;b.onclick=()=>focusExtra(key);fast.append(b)
  }
 
+ const features={
+  fan:[local('Вентилятор','Fan'),[5260,1550,3980],[6440,1600,2520],44,0],
+  rinse:[local('Ополаскивание','Rinse station'),[8300,995,3410],[7370,534,2620],85,0],
+  locker:[local('Личный отсек','Owner locker'),[2560,630,1300],[1550,245,1100],50,0]
+ };
+ function feature(key){
+  if(!tropical||!scene||!msg.hidden)return;
+  const [,eye,target,fov,n]=features[key];
+  preset(n);service=targetZone=key;
+  cam.fov=Math.min(106,fov+Math.max(0,1.2-cam.aspect)*36);cam.updateProjectionMatrix();
+  controls.target.set(...target);cam.position.set(...eye);controls.update();menu();display()
+ }
+ for(const key of Object.keys(features).reverse()){
+  const b=document.createElement('button');b.dataset.scene=key;b.textContent=features[key][0];b.hidden=true;
+  b.onclick=()=>feature(key);fast.prepend(b)
+ }
  function menu(){
-  fast.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===targetZone)));
+  for(const key of Object.keys(features))fast.querySelector('[data-scene='+key+']').hidden=!tropical;
+
+  fast.querySelectorAll('button[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===targetZone)));
 
   bar.replaceChildren();bar.hidden=cue.hidden=mode!==2||!msg.hidden;
   if((service==='sign'||service==='corner')&&msg.hidden){
@@ -270,6 +300,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
    }
    return
   }
+  if(features[service]){bar.hidden=cue.hidden=true;return}
   if(bar.hidden)return;
   stage.dataset.furniture=furniture;
   const button=(key,title,fn)=>{
@@ -319,7 +350,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
    el.hidden=true;if(service)continue;
    if(mode!==2||!msg.hidden||!(room?(options[room]||[]).includes(k):zones.includes(k)))continue;
    const v=new THREE.Vector3(...locationOf(k)).project(cam);
-   const x=(1+v.x)*w/2,y=(1-v.y)*h/2;
+   const x=(1+(mirrored?-v.x:v.x))*w/2,y=(1-v.y)*h/2;
    if(v.z>1||v.z<0||x<20||y<46||x>w-20||y>h-bar.offsetHeight-31||list.some(([a,b])=>Math.hypot(x-a,y-b)<39))continue;
    el.style.left=x+'px';el.style.top=y+'px';el.hidden=false;list.push([x,y])
   }
@@ -339,7 +370,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
   function hit(e){
    if(!scene||mode!==2||!msg.hidden)return;
    const r=canvas.getBoundingClientRect();
-   ray.setFromCamera(new THREE.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),cam);
+   ray.setFromCamera(new THREE.Vector2((mirrored?-1:1)*(2*(e.clientX-r.left)/r.width-1),1-2*(e.clientY-r.top)/r.height),cam);
    const h=ray.intersectObjects(scene.children.filter(o=>o.visible&&!o.material.transparent),false)[0];
    if(!h)return;
    const {x,y,z}=h.point;
@@ -497,7 +528,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
    await (ready??=init());
    const key=['a','b','c','d'][s];
    const built=await (scenes[key]??=build(key));if(t!==token)return;
-   scene=built;tint();state.bathMode=['shower','cross','long','shower'][s];active=s===3?0:s;
+   scene=built;window.refreshOrientation();tint();state.bathMode=['shower','cross','long','shower'][s];active=s===3?0:s;
    tropical=s===3;
    options.bed=tropical?['drawer']:['bed','laptop','drawer'];
    fast.querySelector('[data-scene=bed]').textContent=tropical?local('Кровать','Bed'):local('Диван','Sofa');
@@ -506,10 +537,15 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
    const climate=document.getElementById('season');
    climate.textContent=net?local('Сетка','Mesh'):winter?local('❄ Зима','❄ Winter'):tropical?local('Открыто','Open'):local('☀ Лето','☀ Summer');
    climate.setAttribute('aria-pressed',String(net||winter));
-   renderer.domElement.style.visibility='visible';msg.hidden=true;resize();if(service==='sign'||service==='corner')focusExtra(service);else if(room&&targetZone==='wash')visit('wash',true);else if(room){const choice=furniture;furniture='rest';visit(choice==='rest'?room:choice,choice==='rest')}else menu()
+   renderer.domElement.style.visibility='visible';msg.hidden=true;resize();if(features[service])preset(0);else if(service==='sign'||service==='corner')focusExtra(service);else if(room&&targetZone==='wash')visit('wash',true);else if(room){const choice=furniture;furniture='rest';visit(choice==='rest'?room:choice,choice==='rest')}else menu()
   }catch(e){console.error(e);msg.textContent=en?'The 3D view could not load. Reopen the page in a recent browser.':'Модель не загрузилась. Откройте страницу в современном браузере.'}
  }
  window.changeHouse=s=>{if(modal.open&&s!==(tropical?3:active)||modal.open&&!msg.hidden)view(s)};
+ window.openFeature=async key=>{
+  if(modal.open)return;
+  selectLight.value=state.light='day';sceneLight.value=0;
+  modal.showModal();resize();preset(0);await view(side);if(modal.open)feature(key);
+ };
  document.getElementById('open3').onclick=()=>{
   // Start each new visit in natural light, even when the last visit ended at night.
   selectLight.value=state.light='day';sceneLight.value=0;

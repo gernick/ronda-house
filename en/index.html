@@ -252,6 +252,27 @@ body:has(.island:not([hidden])) #tour section:first-child .grid{grid-template-co
 #tour section:nth-child(2):has(figure[hidden]) .grid{grid-template-columns:1fr}
 #tour section:has(figure[hidden]) .grid>figure:only-child .photo img{max-height:56vh}
 #m-photo{cursor:pointer}
+.home-actions{display:flex;width:100%;gap:10px;flex-wrap:wrap;align-items:stretch;margin-top:14px}
+#hero .home-actions #open3{margin:0;width:auto}
+.reverse{display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:28px;border:1px solid #8aa69a;background:#fffdf8;color:#173e33;padding:10px 17px;font:600 16px/1.2 system-ui;cursor:pointer}
+.reverse[aria-pressed=true]{background:#dfefe6;border-color:#49705d}
+.reverse svg{width:21px;height:21px;flex:none}
+.m-head .reverse{margin-left:auto;padding:5px 9px;font-size:13px}
+#fast .reverse{display:inline-flex;align-items:center;order:-1}
+.trial{margin:18px 0 26px;border-block:1px solid var(--line);padding:14px 0}
+.trial summary{cursor:pointer;font-weight:600}
+.trials{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:18px 0}
+.trials h3{margin:0 0 8px}.trials svg{width:100%;max-height:320px}.trials p{font-size:16px;color:var(--soft);margin:6px 0}
+.mirrored .photo img,.mirrored #big,.mirrored #model canvas{scale:-1 1}
+@media(max-width:830px){.home-actions{gap:7px}.home-actions>*{flex:1 0 auto}#hero .home-actions #open3,.home-actions .reverse{font-size:14px;gap:6px;padding:11px 8px}.trials{grid-template-columns:1fr}.m-head .reverse svg{display:none}}
+@media(max-width:370px){.home-actions .reverse svg{display:none}#hero .home-actions #open3,.home-actions .reverse{font-size:13px}.m-head .reverse{font-size:11px;padding:5px}}
+.scene-view{color:#164439;font:600 15px system-ui;border-bottom:1px solid #83a193;background:transparent;padding:4px 0;margin-top:9px}
+#fast [hidden],.scene-view[hidden],.trial[hidden]{display:none!important}
+.mirrored [data-dim]{left:auto;right:7px}
+.mirrored .plan-plate .photo:after,.mirrored #hero .floor .photo:after{right:auto;left:6px}
+@media(min-width:1021px){.m-head .reverse{margin-left:12px}#m-close{margin-left:auto}}
+@media(max-width:1020px){.m-houses{position:static;display:grid;grid-template-columns:repeat(4,1fr);width:100%}}
+@media(max-height:535px) and (orientation:landscape){#m-close{height:32px;width:32px}.m-head .reverse{min-height:30px}.m-tabs button{font-size:11px}}
 </style></head>
 <body><header><div class="wrap bar">
 <h1 class="brand"><svg aria-hidden="true" viewBox="0 0 62 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1 36h60M5 36V10L37 4v32M2 11l38-8M37 12l24 4M57 15v21M12 36V19h17v17M20 19v17M42 28h10M47 28v8"/></svg>A home for two</h1>
@@ -275,6 +296,18 @@ body:has(.island:not([hidden])) #tour section:first-child .grid{grid-template-co
 <div id="tools"><button data-mode>Exterior</button><button data-mode>Terrace</button><button data-mode>Inside</button><button id="season" aria-pressed="false">☀ Summer</button></div>
 <p>Drag to rotate. Pinch or scroll to zoom. Tap the same view again to reset it.</p></dialog>
 <script>
+// The orientation is defined from the terrace facing the facade.
+let mirrored=new URLSearchParams(location.search).get('entry')==='left';
+function oriented(text){
+ if(!mirrored)return text;
+ const pairs={left:'right',right:'left',справа:'слева',слева:'справа',левого:'правого',правого:'левого',влево:'вправо',вправо:'влево'};
+ return text.replace(/\b(left|right)\b|справа|слева|левого|правого|влево|вправо/gi,word=>{
+  const next=pairs[word.toLowerCase()];
+  return word[0]===word[0].toUpperCase()?next[0].toUpperCase()+next.slice(1):next
+ })
+}
+document.documentElement.classList.toggle('mirrored',mirrored);
+
 const $=s=>document.querySelector(s), dialog=$('dialog');
 const labels=["A · Shower", "B1 · Across", "B2 · Along", "C · Ronda"];
 const pages=[
@@ -318,9 +351,9 @@ const pages=[
 ["realottoman", "Morning in the lounge", "Earlier timber finish study. Upholstery and wood tones are illustrative."],
 ["realkitchen", "Sunlight in the kitchen", "Earlier timber finish study. Consult the model for appliance positions and scale."],
 ["realbed", "Bed unfolded in daylight", "The long edge of the double bed runs parallel to the three platform drawers. Illustrative rendering."]];
-const standardOrder=[0,4,36,38,37,1,2,3,5,6,7,8,9,10,11,24,25,26,12,13,14,15,35,16,17,18,27,28,19,20,21,22,29,31,30,32,34,23,33];let side=0,frame=0,order=standardOrder;const guestOrder=[0, 4, 36, 38, 37, 1, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 35, 19, 20, 21, 22, 29, 31, 30, 32];
+const standardOrder=[0,4,36,38,37,1,2,3,5,6,7,8,9,10,11,24,25,26,12,13,14,15,35,16,17,18,27,28,19,20,21,22,29,31,30,32,34,23,33];let side=0,frame=0,order=standardOrder;const guestOrder=[0, 4, 36, 38, 37, 1, 2, 3, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 35, 19, 20, 21, 22, 29, 31, 30, 32];
 const pick=(v,s)=>Array.isArray(v)?(v[s]??v[1]):v;
-const cebu={"0": ["hero", "Ronda · a private cabin for two", "A concept for western Cebu. This is a 3D design, with illustrative surroundings."], "4": ["plan", "Room for two", "A permanent bed on the left, a kitchenette and a folding table in the centre, a shower by the entrance. Main bed access from one side."], "36": ["guest", "Ready for the first night", "A 150 × 200 cm mattress, two reading lights and storage under the bed. The sofa is on the veranda."], "38": ["gear", "Back from snorkelling", "Rinse fins and hang swimwear by the side steps. Requires a water supply and drainage."], "37": ["office", "A desk by the window", "Open one leaf for a laptop. The kitchen, wardrobe and laundry make longer stays practical."], "1": ["storekit", "A wardrobe for guests", "The rail is for guests. The owner can lock personal belongings in a compartment in the bed base."], "8": ["kitchen", "Breakfast at home", "Two cooking zones and a sink. Budget for a kettle, rice cooker and a serviced drinking water filter."], "10": ["dine", "Dining indoors", "An 800 × 720 mm table for two folds away to clear the aisle."], "19": ["deck", "A shaded outdoor room", "Four seats on the left, a sofa on the right. A pale opaque canopy shades the deck."], "22": ["lounge", "A sofa on the veranda", "Bring the cushions and removable covers inside before heavy rain."], "29": ["porch", "At the door", "Wet footwear and umbrellas have their own drip tray."], "30": ["mesh", "Screened evenings", "The removable screen has magnetic seams. Stow it before high winds."], "32": ["roofshot", "Separate roofs", "The freestanding shade roof and drying rack travel separately. Wind loads and anchorage need local design."]};
+const cebu={"0": ["hero", "Ronda · a private cabin for two", "A concept for western Cebu. This is a 3D design, with illustrative surroundings."], "4": ["plan", "Room for two", "A permanent bed on the left, a kitchenette and a folding table in the centre, a shower by the entrance. Main bed access from one side."], "36": ["guest", "Ready for the first night", "A 150 × 200 cm mattress, two reading lights and storage under the bed. The sofa is on the veranda."], "38": ["gear", "Back from snorkelling", "Rinse fins and hang swimwear by the side steps. Requires a water supply and drainage."], "37": ["office", "A desk by the window", "Open one leaf for a laptop. The kitchen, wardrobe and laundry make longer stays practical."], "2": ["fan", "Veranda fan", "Mounted by the entrance under the canopy, facing the sofa. Specify a fan rated for humid, exposed locations."], "3": ["locker", "Owner storage", "The lock is below the mattress, clear of the wardrobe. The lower drawers are for guests."], "1": ["storekit", "A wardrobe for guests", "The rail is for guests. The owner can lock personal belongings in a compartment in the bed base."], "8": ["kitchen", "Breakfast at home", "Two cooking zones and a sink. Budget for a kettle, rice cooker and a serviced drinking water filter."], "10": ["dine", "Dining indoors", "An 800 × 720 mm table for two folds away to clear the aisle."], "19": ["deck", "A shaded outdoor room", "Four seats on the left, a sofa on the right. A pale opaque canopy shades the deck."], "22": ["lounge", "A sofa on the veranda", "Bring the cushions and removable covers inside before heavy rain."], "29": ["porch", "At the door", "Wet footwear and umbrellas have their own drip tray."], "30": ["mesh", "Screened evenings", "The removable screen has magnetic seams. Stow it before high winds."], "32": ["roofshot", "Separate roofs", "The freestanding shade roof and drying rack travel separately. Wind loads and anchorage need local design."]};
 function entry(i,s){
  const island=s===3;if(island)s=0;
  const alt=window.inColour?.(i,s);if(alt)return alt;
@@ -330,8 +363,9 @@ function entry(i,s){
   if(i===14)name='heater'
  }
  if(island&&cebu[i])[name,title,desc]=cebu[i];
- const prefix=island&&["hero", "plan", "deck", "mealout", "buffet", "lounge", "stair", "mesh", "roofshot", "porch", "gear", "guest", "office", "dine", "storekit"].includes(name)?'d-':i>=36?'a-':s===2&&[4,12,13,14,15,35].includes(i)?'c-':s?'b-':'a-';
- return ['views/'+prefix+name+'.webp',title,desc]
+ const prefix=island&&["hero", "plan", "deck", "mealout", "buffet", "lounge", "stair", "mesh", "roofshot", "porch", "gear", "guest", "office", "dine", "storekit", "fan", "locker"].includes(name)?'d-':i>=36?'a-':s===2&&[4,12,13,14,15,35].includes(i)?'c-':s?'b-':'a-';
+ if(mirrored&&["a-buffet", "a-deck", "a-hero", "a-lounge", "a-mealout", "a-mesh", "a-porch", "a-roofshot", "a-stair", "a-winter", "b-buffet", "b-deck", "b-hero", "b-lounge", "b-mealout", "b-mesh", "b-porch", "b-roofshot", "b-stair", "b-winter", "d-buffet", "d-deck", "d-hero", "d-lounge", "d-mealout", "d-mesh", "d-porch", "d-roofshot", "d-stair"].includes(prefix+name))name+='-left';
+ return ['views/'+prefix+name+'.webp',oriented(title),oriented(desc)]
 }
 const list=[],switches=document.querySelectorAll('.switch');
 function figure(i,fixed){
@@ -349,6 +383,14 @@ function figure(i,fixed){
  button.onclick=()=>{frame=i;if(fixed!=null)select(fixed);show();dialog.showModal();$('#close').focus({preventScroll:true})};
  list.push(()=>{const s=fixed??side,[src,t,d]=entry(i,s);
  const title=fixed==null?t:labels[s];
+ const key=({2:'fan',3:'locker',38:'rinse'})[i];
+ if(key){
+  let link=node.querySelector('.scene-view');
+  if(!link){link=document.createElement('button');link.className='scene-view';link.type='button';
+    link.textContent=document.documentElement.lang==='en'?'View in 3D ↗':'Смотреть в 3D ↗';
+    link.onclick=()=>window.openFeature(key);node.querySelector('figcaption').append(link)}
+  link.hidden=s!==3;
+ }
  img.src=src;img.alt=t;button.setAttribute('aria-label','Enlarge · '+title);
  node.querySelector('h3').textContent=title;node.querySelector('p').textContent=d});
  return node
@@ -362,10 +404,10 @@ const layoutTitles=["A · Shower", "B1 · Bath across the end", "B2 · Bath alon
 const layoutText=["Enter on the right. The hall runs alongside the bathroom, with the shower in the far corner.", "The entrance moves 1.84 m towards the centre. The tub spans the end wall, with the basin opposite the toilet.", "Same central entrance as B1. The tub runs along the back wall, with the basin and toilet side by side.", "A stay for two. A 150 × 200 cm bed, hot shower and private shaded deck."];
 list.push(()=>{
  $('#hero h2').textContent=layoutTitles[side];
- $('#hero .facts p').textContent=layoutText[side];
+ $('#hero .facts p').textContent=oriented(layoutText[side]);
  const intro=document.documentElement.lang==='en'?'Enlarge floor plan · ':'Увеличить план сверху · ';
  floor.querySelector('button').setAttribute('aria-label',intro+layoutTitles[side]);
- floor.querySelector('img').alt=layoutTitles[side]+' · '+layoutText[side];
+ floor.querySelector('img').alt=layoutTitles[side]+' · '+oriented(layoutText[side]);
 });
 for(const [n,heading,ids] of [
  ["Interior impressions", "Inside in daylight", [36, 38, 37]],
@@ -403,7 +445,7 @@ function show(){
  $('#detail').innerHTML='<h3>'+title+'</h3><p>'+desc+'</p>';
  $('#count').textContent=(order.indexOf(frame)+1)+' / '+order.length
 }
-function step(dir){frame=order[(order.indexOf(frame)+pages.length+dir)%pages.length];show()}
+function step(dir){frame=order[(order.indexOf(frame)+order.length+dir)%order.length];show()}
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').onclick=()=>dialog.close();
 dialog.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
 let start;
@@ -414,11 +456,11 @@ const initial=statusLine.textContent;
 form.oninput=()=>{statusLine.textContent=initial;$('#manual')?.remove()};
 form.onsubmit=async e=>{
  e.preventDefault();
- const value='A home for two. My choice is '+new FormData(form).get('choice')+'.'+(note.value.trim()?'\n'+note.value.trim():'');
+ const value='A home for two. My choice is '+new FormData(form).get('choice')+' · '+oriented(document.documentElement.lang==='en'?'Entry right':'Вход справа')+'.'+(note.value.trim()?'\n'+note.value.trim():'');
  try{await navigator.clipboard.writeText(value);statusLine.textContent='Copied. Paste it into a message to your friend.'}
  catch{let manual=$('#manual')||document.createElement('textarea');manual.id='manual';manual.readOnly=true;manual.setAttribute('aria-label','Feedback to copy');manual.value=value;form.append(manual);manual.select();statusLine.textContent='Copy the selected text and send it to your friend.'}
 }
-</script><script src="model/tour.js?v=cebu11"></script><style>
+</script><script src="model/tour.js?v=entry12"></script><style>
 #colours,#colours>div,#finishbar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
 #colours{padding:2px 0 16px;gap:10px;font:600 15px/1.3 system-ui}
 #colours button,#finishbar button,#liveFinish,#profiles{display:inline-flex;align-items:center;font:500 14px/1.3 system-ui;gap:7px;border:1px solid #c8d3cb;border-radius:50px;padding:9px 12px;color:#184438;background:#faf9f4}
@@ -499,7 +541,7 @@ list.push(update);update()
 <script>
 (()=>{
 const els=[...document.querySelectorAll('#tour section')],titles=els.map(s=>[s.querySelector('.kicker').textContent,s.querySelector('h2').textContent]);
-const alt=[["RONDA · CEBU", "A getaway for two"], ["01", "Wardrobe"], null, null, null, null, null, ["06 · Veranda", "Under the tropical canopy"]];
+const alt=[["RONDA · CEBU", "A getaway for two"], ["01", "Guest essentials"], null, null, null, null, null, ["06 · Veranda", "Under the tropical canopy"]];
 list.push(()=>{
  els.forEach((s,i)=>{
   const [a,b]=side===3&&alt[i]?alt[i]:titles[i];s.querySelector('.kicker').textContent=a;s.querySelector('h2').textContent=b;
@@ -521,8 +563,8 @@ list.push(()=>{
  const num=x=>String(x).replace('.',en?'.':',').replace(/^(\d)(\d{3})(?=[.,]|$)/,'$1 $2');
  function data(){
   const a=house===0||house===3,b=house===1,c=house===2,d=house===3,T=d?135:190,H=d?2700:2300,E=a?5300:3460,L=a?2250:2210,R=a?3050:2910;
-  const h=(label,x,X,z,kind='')=>rows.push([txt(label),x,z,X,z,kind]);
-  const v=(label,z,Z,x,kind='')=>rows.push([txt(label),x,z,x,Z,kind]);
+  const h=(label,x,X,z,kind='')=>rows.push([oriented(txt(label)),x,z,X,z,kind]);
+  const v=(label,z,Z,x,kind='')=>rows.push([oriented(txt(label)),x,z,x,Z,kind]);
   rows=[];
   switch(tab){
   case 0:
@@ -726,7 +768,8 @@ list.push(()=>{
   const pad=34*px,base=13*px;
   const lx=Math.max(x+pad,Math.min(x+w-pad,dx+(vertical?(dx>x+w*.61?-1:1)*41*px:0)));
   const ly=Math.max(y+base,Math.min(y+ht-base,dy+(!vertical?(dy>y+ht*.6?-1:1)*22*px:0)));
-  out.push('<g transform="translate('+lx+' '+ly+') scale('+px+')"><rect x="-32" y="-12" width="64" height="24" rx="6" fill="'+red+'"/><text text-anchor="middle" y="5" fill="white" style="font:650 14px system-ui">'+num(dist)+'</text></g>');
+  if(mirrored){out.unshift('<g transform="translate('+(2*x+w)+' 0) scale(-1 1)">');out.push('</g>')}
+  out.push('<g transform="translate('+(mirrored?2*x+w-lx:lx)+' '+ly+') scale('+px+')"><rect x="-32" y="-12" width="64" height="24" rx="6" fill="'+red+'"/><text text-anchor="middle" y="5" fill="white" style="font:650 14px system-ui">'+num(dist)+'</text></g>');
   sketch.innerHTML='<svg width="100%" height="100%" role="img" aria-label="'+name+' '+num(dist)+' '+mm+'" viewBox="'+[x,y,w,ht].join(' ')+'">'+out.join('')+'</svg>';
   $('#m-focus').innerHTML='<span>'+name+'</span><b>'+num(dist)+' '+mm+'</b>';
  }
@@ -741,6 +784,7 @@ list.push(()=>{
  }
  pane.onclick=e=>{
   const el=e.target.closest('button');if(!el)return;
+  if(el.matches('.reverse'))return;
   const n=+el.dataset.index;
   if(el.id==='m-close')return pane.close();
   if(el.parentElement===listBox){index=n;highlight();return}
@@ -748,6 +792,7 @@ list.push(()=>{
   if(el.parentElement.matches('.m-houses'))select(n);else tab=n;
   refresh()
  };
+ window.updateDimensions=()=>{if(pane.open){const top=listBox.scrollTop;refresh();listBox.scrollTop=top}};
  function openSizes(i){if(i!=null&&i!==side)select(i);index=tab=0;pane.showModal();refresh()}
  new ResizeObserver(()=>{if(pane.open)paint()}).observe(sketch);
  document.querySelectorAll('[data-dim]').forEach(b=>b.onclick=()=>openSizes(b.dataset.dim===''?null:+b.dataset.dim));
@@ -786,9 +831,6 @@ list.push(()=>{
  let previous=-1;
  function sync(){
   const tropical=side===3;
-  if(location.protocol!=='file:'&&location.hash==='#ronda'&&!tropical&&previous===3)history.replaceState(null,'',location.pathname);
-  const lang=document.querySelector('.lang');
-  if(lang)lang.href=lang.getAttribute('href').split('#')[0]+(tropical?'#ronda':'');
   intro.hidden=!tropical;
   if(tropical)intro.after(check);else $('#tour').before(check);
   const lead=document.querySelector('#choice .lead');
@@ -805,6 +847,61 @@ list.push(()=>{
  list.push(sync);sync()
 })();
 
-if(location.hash==='#ronda'||location.search.includes('layout=ronda'))select(3)
-addEventListener('hashchange',()=>{if(location.hash==='#ronda')select(3)})
+(()=>{
+ const en=document.documentElement.lang==='en', t=(r,e)=>en?e:r;
+ const controls=document.createElement('div');controls.className='home-actions';
+ const open=$('#open3');open.before(controls);controls.append(open);
+ const badge='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 1v22" stroke-dasharray="3 2"/><path d="M8.6 5 2 9v10h6.6zM15.4 5 22 9v10h-6.6z"/></svg>';
+ const lang=$('.lang'),base=lang?.getAttribute('href').split(/[?#]/)[0],keys=['a','b1','b2','ronda'];
+ const buttons=[];
+ function add(parent){
+  const button=document.createElement('button');button.className='reverse';button.type='button';
+  button.onclick=()=>{
+   mirrored=!mirrored;document.documentElement.classList.toggle('mirrored',mirrored);
+   select(side);window.refreshOrientation?.();window.updateDimensions?.()
+  };
+  buttons.push(button);parent.append(button)
+ }
+ add(controls);add($('#fast'));add($('.m-head'));$('.m-head').append($('#m-close'));
+ function sync(){
+  window.entryDirection=mirrored?-1:1;
+  for(const b of buttons){
+   b.innerHTML=badge+'<span>'+oriented(t('Вход справа','Entry right'))+'</span>';
+   b.title=oriented(t('Отразить дом · вход слева','Mirror house · entrance on left'));
+   b.setAttribute('aria-label',b.textContent+'. '+b.title);b.setAttribute('aria-pressed',String(mirrored))
+  }
+  const query=new URLSearchParams(location.search);
+  query.delete('scene');
+  if(mirrored)query.set('entry','left');else query.delete('entry');
+  if(side===1||side===2)query.set('layout',keys[side]);else query.delete('layout');
+  const suffix=(query.size?'?'+query:'')+(side===3?'#ronda':'');
+  if(lang)lang.href=base+suffix;
+  if(location.protocol!=='file:'&&suffix!==location.search+location.hash)
+   history.replaceState(null,'',location.pathname+suffix);
+ }
+ const beds=document.createElement('details');beds.className='trial';
+ beds.innerHTML='<summary>'+t('Можно ли подойти к кровати с двух сторон?','Could both guests get in from their own side?')+'</summary><div class="trials"></div>';
+ $('#tour section').after(beds);
+ function compare(){
+  beds.hidden=side!==3;
+  if(beds.hidden)return;
+  beds.querySelector('.trials').innerHTML=[false,true].map(turned=>{
+   const W=turned?2000:1500,H=turned?1500:2000,x=turned?0:50,y=turned?335:25;
+   const layout='<rect width="3040" height="2170" fill="#f6e8d4"/><rect width="1600" height="2170" fill="#eacfaa"/><rect x="1600" width="600" height="580" fill="#56736b"/><rect x="2200" width="840" height="625" fill="#d0d7cd"/>'+
+   '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="58" fill="#a2caba" stroke="#306352" stroke-width="14"/>'+
+   '<g fill="#fffaf1" transform="'+(turned?'translate(0 1835) rotate(-90)':'translate(50 25)')+'"><rect x="65" y="65" width="640" height="334" rx="80"/><rect x="624" y="65" width="640" height="334" rx="80"/></g>'+
+   (turned?'<path fill="#b44727" d="M1600 335h400v245h-400z"/><path d="M884 0v335m0 1500v335" stroke="#a74725" stroke-width="22"/>':'<path d="M2520 1290h-820l150 -120m-150 120 150 120" fill="none" stroke="#38685c" stroke-width="30"/>');
+   const annotations=turned?'<g fill="#953517"><text x="624" y="224">335</text><text x="624" y="2060">335</text></g>':'';
+   return '<div><h3>'+(turned?t('Проверка разворота на 90°','A 90° rotation test'):t('В проекте','Current plan'))+'</h3><svg viewBox="-20 -20 3080 2210" aria-hidden="true"><g transform="'+(mirrored?'translate(3040 0) scale(-1 1)':'')+'">'+layout+'</g><g text-anchor="middle" font-size="155" font-weight="650" fill="#123f34" transform="translate('+(mirrored?3040:0)+' 0)"><text x="'+((mirrored?-1:1)*(turned?1030:800))+'" y="1170">1 500 × 2 000</text><text fill="white" font-size="119" x="'+(mirrored?-1900:1900)+'" y="212">'+t('Шкаф','Closet')+'</text></g><g font-size="161" font-weight="650" transform="translate('+(mirrored?1490:0)+' 0)">'+annotations+'</g></svg><p>'+
+   (turned?t('В ширине 2 170 мм останется по 335 мм без каркаса. Красным отмечено пересечение со шкафом на 400 × 245 мм. Придётся переносить шкаф и удлинять подиум.','At 2,170 mm inside, each aisle would be just 335 mm before the frame. Red marks a 400 × 245 mm overlap with the wardrobe. This needs a relocated wardrobe and a longer platform.'):t('Постоянная кровать на подиуме. Подход со стороны кухни. Чтобы выйти, гостю у окна придётся потревожить второго.','A permanent bed on the platform with access from the kitchen side. The guest by the window may disturb their partner getting out.'))+'</p></div>'
+  }).join('')
+ }
+ list.push(sync,compare);
+ const requestedScene=new URLSearchParams(location.search).get('scene');
+ const id=keys.indexOf(new URLSearchParams(location.search).get('layout'));
+ select(location.hash==='#ronda'?3:Math.max(0,id));
+ if(side===3&&['fan','rinse','locker'].includes(requestedScene))window.openFeature(requestedScene);
+ addEventListener('hashchange',()=>{if(location.hash==='#ronda')select(3)})
+})();
+
 </script></body></html>
