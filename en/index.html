@@ -366,6 +366,7 @@ function entry(i,s){
  if(island&&cebu[i])[name,title,desc]=cebu[i];
  const prefix=island&&["hero", "plan", "deck", "mealout", "buffet", "lounge", "stair", "mesh", "roofshot", "porch", "gear", "guest", "office", "dine", "storekit", "fan", "locker"].includes(name)?'d-':i>=36?'a-':s===2&&[4,12,13,14,15,35].includes(i)?'c-':s?'b-':'a-';
  if(!island&&s===0){
+   if(i===19){desc="The 1,200 mm side steps sit 819 mm closer to the house. The rail meets the canopy post. The garden edge is open. Review guarding, fixings and door swing before building."}
    if(i===5)name="hall13";
    if(i===7){name="high13";title="Storage above the bench";desc="The joint and pulls align with the doors below. Each leaf (494 and 365 mm) swings out towards its side wall with an 85° stop. For light seasonal items."}
    if(i===8){name="kitchen13";title="AC on the kitchen end wall";desc="770 × 286 × 225 mm unit. The upper door is 316 mm wide with a 276 mm fixed panel beside the AC. Below, a 496 mm door and a 96 mm filler. The 770 mm cabinet sits 60 mm inside the wall and projects 70 mm, with 100 mm deep shelves. Open adjacent cabinets one at a time. The 100 mm partition needs checks for framing, waterproofing, pipes and filter access."}
@@ -389,13 +390,13 @@ function figure(i,fixed){
  button.onclick=()=>{frame=i;if(fixed!=null)select(fixed);show();dialog.showModal();$('#close').focus({preventScroll:true})};
  list.push(()=>{const s=fixed??side,[src,t,d]=entry(i,s);
  const title=fixed==null?t:labels[s];
- const key=i===7?'storage':i===8?'ac':({2:'fan',3:'locker',38:'rinse'})[i];
+ const key=i===19?'stairs':i===7?'storage':i===8?'ac':({2:'fan',3:'locker',38:'rinse'})[i];
  if(key){
   let link=node.querySelector('.scene-view');
   if(!link){link=document.createElement('button');link.className='scene-view';link.type='button';
     link.textContent=document.documentElement.lang==='en'?'View in 3D ↗':'Смотреть в 3D ↗';
     link.onclick=()=>window.openFeature(key);node.querySelector('figcaption').append(link)}
-  link.hidden=(i===7||i===8)?s!==0:s!==3;
+  link.hidden=(i===7||i===8||i===19)?s!==0:s!==3;
  }
  img.src=src;img.alt=t;button.setAttribute('aria-label','Enlarge · '+title);
  node.querySelector('h3').textContent=title;node.querySelector('p').textContent=d});
@@ -466,7 +467,7 @@ form.onsubmit=async e=>{
  try{await navigator.clipboard.writeText(value);statusLine.textContent='Copied. Paste it into a message to your friend.'}
  catch{let manual=$('#manual')||document.createElement('textarea');manual.id='manual';manual.readOnly=true;manual.setAttribute('aria-label','Feedback to copy');manual.value=value;form.append(manual);manual.select();statusLine.textContent='Copy the selected text and send it to your friend.'}
 }
-</script><script src="model/tour.js?v=climate13"></script><style>
+</script><script src="model/tour.js?v=side14"></script><style>
 #colours,#colours>div,#finishbar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
 #colours{padding:2px 0 16px;gap:10px;font:600 15px/1.3 system-ui}
 #colours button,#finishbar button,#liveFinish,#profiles{display:inline-flex;align-items:center;font:500 14px/1.3 system-ui;gap:7px;border:1px solid #c8d3cb;border-radius:50px;padding:9px 12px;color:#184438;background:#faf9f4}
@@ -690,7 +691,13 @@ list.push(()=>{
    h('Шаг колонн по осям|Column centres',2215,4565,4750);
    h('Главная лестница|Front stair width',2265,4515,5170);
    h('Между гранями колонн|Between column faces',2262,4518,4720);
-   v('Боковая лестница|Side stair width',3280,4480,7200);
+   const sideStart=house===0?2461:3280;
+   v('Боковая лестница|Side stair width',sideStart,sideStart+1200,7200);
+   if(house===0){
+    v('От стены до оси поручня|Wall to handrail axis',2360,2430,6740);
+    v('От стены до оси лестницы|Wall to stair centre',2360,3061,7070);
+    h('От проёма двери до края настила|Door jamb to deck edge',6200,6810,2530);
+   }
    v('Шаг ступеней по горизонтали|Step run',4810,5130,2880);
    h('Диаметр стола|Table diameter',530,1530,3545);
    caption='Размеры настила и ступеней. Кровля, ограждения и площадки выходят за эти линии. Терраса перевозится отдельно.|Deck and tread dimensions. Roof, rails and landings project beyond them. Transport the terrace separately.';
@@ -725,7 +732,8 @@ list.push(()=>{
    if(index>=15){bar(4800,0,1820,20,wet);bar(5250,20,600,865,paper);oval(5550,H-440,197,197,wet);bar(5225,890,650,990,wood)}
   }else if(tab===7){
    rect(-190,2360,7000,2450,floor);
-   for(let i=0;i<3;i++){rect(2265,4810+i*320,2250,316,wood);rect(6810+320*i,3280,316,1200,wood)}
+   for(let i=0;i<3;i++){rect(2265,4810+i*320,2250,316,wood);rect(6810+320*i,house===0?2461:3280,316,1200,wood)}
+   if(house===0){rect(6693,2383,94,94,wall);rect(6787,2405,966,50,wall)}
    for(const u of [-135,2215,4565,6755])rect(u-47,4703,94,94,wall);
    for(const u of [490,1570])for(const z of [3010,4080])rect(u-290,z-290,580,580,green,112);
    oval(1030,3545,500,500,paper);rect(a?3250:4640,2490,1620,696,green,100);
@@ -910,7 +918,7 @@ list.push(()=>{
  ac.textContent=t('Кондиционер и шкаф в 3D ↗','AC and cabinet in 3D ↗');
  ac.onclick=()=>window.openFeature('ac');
  controls.after(ac);ac.hidden=side!==0;list.push(()=>ac.hidden=side!==0);
- if(side===0&&['ac','storage'].includes(requestedScene))window.openFeature(requestedScene);
+ if(side===0&&['ac','storage','stairs'].includes(requestedScene))window.openFeature(requestedScene);
  if(side===3&&['fan','rinse','locker'].includes(requestedScene))window.openFeature(requestedScene);
  addEventListener('hashchange',()=>{if(location.hash==='#ronda')select(3)})
 })();
