@@ -41,7 +41,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
   fittings(s);mount(s,key);s.userData.pools=pools;return s
  }
  const local=(ru,eng)=>en?eng:ru;
- let closed=false,service='';
+ let tropical=false,closed=false,service='';
  let furniture='rest',room='',drag,touched=false;
  const names={
   bed:[local('Разложить диван','Open bed'),local('Сложить кровать','Fold bed')],
@@ -177,7 +177,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
  const cue=document.createElement('div'),bar=document.createElement('div');
  cue.className='cue';cue.setAttribute('role','status');bar.className='walk';stage.append(cue,bar);
  cue.hidden=bar.hidden=true;
- const label=k=>names[k][+(k===furniture)];
+ const label=k=>tropical&&k==='bed'?local('Кровать','Bed'):names[k][+(k===furniture)];
  const pins={};
  for(const k of Object.keys(names)){
   const el=document.createElement('button');el.type='button';el.className='pin';el.dataset.pin=k;el.hidden=true;
@@ -203,7 +203,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
  }
  let mapHalo,openCorner=false;
  function mount(s,key){
-  const left=key==='a'?3540:5280;
+  const left=(key==='a'||key==='d')?3540:5280;
   s.userData.left=left;s.userData.halo=pen.getImageData(0,0,1200,610).data;
   if(!mapHalo){mapHalo=new THREE.CanvasTexture(halo);mapHalo.flipY=false}
   const m=s.getObjectByName('walls').material;
@@ -213,7 +213,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
    orig.call(this,shader);shader.uniforms.logo={value:mapHalo};
    shader.fragmentShader='uniform sampler2D logo;\n'+shader.fragmentShader.replace('#include <tonemapping_fragment>',`
     vec2 st=vec2((vRoom.x-${left-100}.)/1200.,(1870.-vRoom.y)/610.);
-    if(level>.5&&level<1.5&&vRoom.z>2350.&&vRoom.z<2362.&&st.x>0.&&st.y>0.&&st.x<1.&&st.y<1.){
+    if(level>.5&&level<1.5&&vRoom.z>${key==='d'?2295:2350}.&&vRoom.z<${key==='d'?2307:2362}.&&st.x>0.&&st.y>0.&&st.x<1.&&st.y<1.){
      gl_FragColor.rgb+=texture2D(logo,st).a*vec3(1.,.60,.22);
     }
     #include <tonemapping_fragment>`)
@@ -224,7 +224,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
   });
   const g=new THREE.ExtrudeGeometry(glyphs,{depth:12,bevelEnabled:false});
   const obj=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x61452c}));
-  obj.position.set(left,1770,2378);obj.name='ronda';s.add(obj);
+  obj.position.set(left,1770,key==="d"?2323:2378);obj.name='ronda';s.add(obj);
   if(!gl){const arr=obj.userData.tones=new Uint32Array(g.attributes.position.count);for(let j=0;j<arr.length;j+=3)arr[j]=0x61452c}
  }
  function flap(o){
@@ -306,7 +306,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
    });
    const next=zones[(zones.indexOf(room)+1)%zones.length];
    button('next',local('Дальше →','Next →'),()=>visit(next,true))
-  }else button('start',local('Начать с дивана →','Start at the sofa →'),()=>visit('bed',true));
+  }else button('start',tropical?local('К кровати →','Start at the bed →'):local('Начать с дивана →','Start at the sofa →'),()=>visit('bed',true));
   for(const [k,el] of Object.entries(pins)){
    el.firstChild.textContent=furniture===k?'−':names[k].length===1?'↗':'+';
    el.lastChild.textContent=label(k);el.setAttribute('aria-label',label(k));el.setAttribute('aria-pressed',String(k===furniture))
@@ -326,6 +326,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
  }
  function visit(k,only=false){
   if(mode!==2||!scene||!msg.hidden)return;
+  if(tropical&&['bed','laptop'].includes(k)){k='bed';only=true}
   openCorner=false;service='';closed=false;targetZone=k==='wash'?'wash':['laptop','drawer'].includes(k)?'bed':k==='pull'?'closet':k;room=k==='wash'?'bath':['laptop','drawer'].includes(k)?'bed':k==='pull'?'closet':k;
   furniture=only||k===furniture||names[k].length===1?'rest':k;
   const [eye,look,angle]=k==='wash'?(active===2?[[5980,1190,850],[6290,630,1790],71]:active?[[5280,1190,850],[5510,630,1790],71]:[[4650,1170,1130],[4660,695,200],69]):cameraFor(furniture==='rest'?room:k);
@@ -494,13 +495,21 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
   if(renderer)renderer.domElement.style.visibility='hidden';
   try{
    await (ready??=init());
-   const key=['a','b','c'][s];
+   const key=['a','b','c','d'][s];
    const built=await (scenes[key]??=build(key));if(t!==token)return;
-   scene=built;tint();state.bathMode=['shower','cross','long'][s];active=s;
+   scene=built;tint();state.bathMode=['shower','cross','long','shower'][s];active=s===3?0:s;
+   tropical=s===3;
+   options.bed=tropical?['drawer']:['bed','laptop','drawer'];
+   fast.querySelector('[data-scene=bed]').textContent=tropical?local('Кровать','Bed'):local('Диван','Sofa');
+   if(tropical&&['laptop','bed'].includes(furniture)){furniture='rest';service='';room='bed'}
+   if(tropical)winter=false;
+   const climate=document.getElementById('season');
+   climate.textContent=net?local('Сетка','Mesh'):winter?local('❄ Зима','❄ Winter'):tropical?local('Открыто','Open'):local('☀ Лето','☀ Summer');
+   climate.setAttribute('aria-pressed',String(net||winter));
    renderer.domElement.style.visibility='visible';msg.hidden=true;resize();if(service==='sign'||service==='corner')focusExtra(service);else if(room&&targetZone==='wash')visit('wash',true);else if(room){const choice=furniture;furniture='rest';visit(choice==='rest'?room:choice,choice==='rest')}else menu()
   }catch(e){console.error(e);msg.textContent=en?'The 3D view could not load. Reopen the page in a recent browser.':'Модель не загрузилась. Откройте страницу в современном браузере.'}
  }
- window.changeHouse=s=>{if(modal.open&&s!==active||modal.open&&!msg.hidden)view(s)};
+ window.changeHouse=s=>{if(modal.open&&s!==(tropical?3:active)||modal.open&&!msg.hidden)view(s)};
  document.getElementById('open3').onclick=()=>{
   // Start each new visit in natural light, even when the last visit ended at night.
   selectLight.value=state.light='day';sceneLight.value=0;
@@ -509,6 +518,7 @@ const state={two:true,light:'day',blind:false,middleBlind:false,hallBlind:false}
  document.getElementById('end3').onclick=()=>modal.close();
  modal.querySelectorAll('[data-mode]').forEach((btn,i)=>btn.onclick=()=>preset(i));
  document.getElementById('season').onclick=e=>{
+  if(tropical){net=!net;e.currentTarget.textContent=net?local('Сетка','Mesh'):local('Открыто','Open');e.currentTarget.setAttribute('aria-pressed',String(net));display();return}
   if(winter){winter=false;net=true}else if(net){net=false}else winter=true;e.currentTarget.setAttribute('aria-pressed',String(winter));
   e.currentTarget.textContent=net?(en?'Mesh':'Сетка'):winter?(en?'❄ Winter':'❄ Зима'):(en?'☀ Summer':'☀ Лето');
   display()

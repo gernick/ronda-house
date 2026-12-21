@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#faf8f1">
-<title>D2I · A home for two · Shower or bath?</title>
-<meta name="description" content="Two layouts for a small home with a covered terrace. Explore each one and choose where you’d like to live.">
+<title>Ronda House · Four homes for two</title>
+<meta name="description" content="Four measured plans in 3D, including a two-person holiday cabin in Ronda, Cebu.">
 <style>
 *{box-sizing:border-box}
 :root{--paper:#faf8f1;--ink:#183d32;--soft:#4e645b;--line:#c9cfc2;--accent:#a14629;--serif:Georgia,'Times New Roman',serif;--margin:clamp(16px,4vw,70px)}
@@ -154,6 +154,104 @@ header .bar{width:var(--showcase);min-height:64px}
  #hero{width:100%;grid-template-columns:minmax(0,1fr) 42%;gap:10px}
  #hero .floor{grid-row:auto}#hero>.exterior{width:100%}
 }
+</style><style>.summary.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plan-plate{position:relative}
+[data-dim],#m-photo{display:inline-flex;align-items:center;gap:7px;border:1px solid #acc3b8;background:#fffdf6f7;color:#164439;border-radius:24px;font:650 14px/1.2 system-ui;padding:10px 14px}
+[data-dim]{position:absolute;left:7px;bottom:7px;box-shadow:0 1px 8px #11362a21}
+[data-dim]:hover,#m-photo:hover{background:#d9eadf}
+[data-dim] svg{width:22px;height:15px}
+#m-photo[hidden]{display:none}
+.plan-plate .photo:after,#hero .floor .photo:after{right:6px;left:auto;top:auto;bottom:6px}
+#measures{background:#faf9f3;color:var(--ink);height:min(94dvh,880px);width:min(96vw,1220px);margin:auto;border-radius:20px;padding:20px 24px;overflow:hidden;gap:10px;box-shadow:0 20px 90px #001d1850}
+#measures::backdrop{background:#0b231ed9}
+#measures[open]{display:flex}
+.m-head,.m-tabs,.m-houses,#m-focus,#m-list button{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-head h2{font:normal 32px/1.14 var(--serif);letter-spacing:-.03em;margin:0}
+#m-close{width:42px;height:42px;border-radius:50%;font:27px/1 system-ui;background:#e8ebe1}
+.m-houses{position:absolute;top:20px;right:90px;background:#e7ebe2;border-radius:28px;gap:2px;padding:3px}
+.m-houses button,.m-tabs button{border-radius:22px;min-height:36px;padding:7px 14px;font:580 15px/1.1 system-ui}
+.m-houses [aria-pressed=true],.m-tabs [aria-pressed=true]{background:var(--ink);color:white}
+.m-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-block:1px solid var(--line);padding:10px 0;gap:3px}
+.m-tabs button{padding-inline:2px}
+.m-body{display:grid;grid-template-columns:1.8fr 1fr;gap:24px;min-height:0;flex:auto}
+.m-view{display:flex;flex-direction:column;min-width:0;min-height:0;background:#edeee6;border-radius:14px;overflow:hidden}
+#m-sketch{min-height:0;flex:auto;position:relative}
+#m-sketch svg{position:absolute;inset:0}
+#m-focus{background:#f4e3d6;color:#83381e;padding:15px 17px;min-height:63px;font-weight:580;line-height:1.25}
+#m-focus b,#m-list b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#m-list{overflow:auto;overscroll-behavior:contain;min-height:0;padding-right:6px}
+#m-list button{font:500 16px/1.3 system-ui;text-align:left;padding:14px 12px;width:100%;border-bottom:1px solid #cdd8cf}
+#m-list [aria-pressed=true]{background:#19483c;color:white;border-radius:10px}
+#m-list p,.transport p,.island p{font:400 15px/1.5 system-ui;color:var(--soft);margin:10px 0}
+.island,.transport{margin:28px auto 0;padding:20px clamp(14px,2.5vw,34px);border:1px solid #cdd6c8;border-radius:15px;background:#eef1e8}
+.island h2{font-size:clamp(28px,3.7vw,52px);margin:6px 0 14px}
+.stay-grid,.trip{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+.island h3{font-size:24px;line-height:1.2}
+.transport summary{cursor:pointer;font-weight:650;line-height:1.35}
+.trip label{font:550 15px system-ui}
+.trip input{display:block;width:100%;margin:6px 0;padding:9px;font-size:16px;background:white;color:var(--ink);border:1px solid #9aafa2;border-radius:7px}
+.transport output{display:block;font-size:16px;font-weight:600;margin:12px 0;white-space:pre-line}
+@media(max-width:1020px){
+ .m-body{grid-template-columns:1.45fr 1fr;gap:12px}
+ header .bar .switch button,dialog .switch button{padding-inline:8px;font-size:13px}
+ .m-houses button,.m-tabs button{font-size:13px}
+}
+@media(max-width:830px){
+ .summary.grid,.stay-grid{grid-template-columns:1fr}
+ header .bar .switch{max-width:470px}
+ .lang{position:absolute;right:12px}
+ #measures{height:100dvh;width:100vw;border-radius:0;padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:6px}
+ .m-head h2{font-size:25px}
+ #m-close{height:36px;width:36px}
+ .m-houses{position:static;display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+ .m-tabs{grid-template-columns:repeat(4,1fr);padding:3px 0}
+ .m-houses button,.m-tabs button{padding-inline:0;font-size:13px;min-height:34px}
+ .m-body{display:flex;flex-direction:column;gap:5px}
+ .m-view{height:min(40vh,44%);flex-shrink:0}
+ #m-focus{padding:8px 10px;font-size:14px;min-height:46px}
+ #m-list button{font-size:15px;padding:12px 10px;min-height:46px}
+ #m-list p{font-size:14px}
+ #m-list{padding-right:0}
+ [data-dim]{padding:8px 10px;bottom:4px;left:4px;font-size:13px}
+ #m-photo{align-self:center}
+ .trip{gap:10px}
+}
+@media(max-width:540px){
+ header .bar .switch button,dialog .switch button,#orbit .switch button{font-size:12px;padding-inline:4px}
+ dialog .switch{max-width:calc(100% - 42px);flex:1}
+ dialog .switch button{flex:auto}
+ #orbit .switch button,.m-houses button{font-size:11.8px}
+ .trip{grid-template-columns:1fr}
+}
+@media(max-width:368px){
+ header .bar .switch button,dialog .switch button,#orbit .switch button,.m-houses button{font-size:11px;padding-inline:2px}
+ .m-tabs button{font-size:12px}
+ .brand{font-size:22px}
+}
+@media(max-height:535px) and (orientation:landscape){
+ #measures{height:100dvh;width:100vw;padding:5px 10px;gap:4px}
+ .m-head h2{font-size:20px}
+ .m-houses{position:absolute;top:4px;right:62px;width:59%}
+ .m-tabs{grid-template-columns:repeat(8,1fr);padding:3px 0}
+ .m-body{display:grid;grid-template-columns:1.4fr 1fr}
+ .m-view{height:auto}
+ .m-tabs button,.m-houses button{min-height:30px;padding:4px 0;font-size:12px}
+ #m-focus{min-height:38px;font-size:13px}
+}
+#tour [hidden],aside[hidden]{display:none!important}
+body:has(.island:not([hidden])) #tour section:first-child .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body:has(.island:not([hidden])) #tour section:first-child figure:first-child{grid-column:1/-1}
+body:has(.island:not([hidden])) #tour section:first-child figure:first-child .photo img{aspect-ratio:1.8;object-position:center 60%}
+@media(max-width:680px){
+body:has(.island:not([hidden])) #tour section:first-child .grid{grid-template-columns:1fr}
+}
+
+.island summary{font-weight:600;cursor:pointer;font-size:16px;padding:12px 0}
+.island details{border-top:1px solid #bdcbc1;margin-top:8px}
+#tour section:has(figure[hidden]) .grid:has(>figure:only-of-type){grid-template-columns:1fr}
+#tour section:nth-child(2):has(figure[hidden]) .grid{grid-template-columns:1fr}
+#tour section:has(figure[hidden]) .grid>figure:only-child .photo img{max-height:56vh}
+#m-photo{cursor:pointer}
 </style></head>
 <body><header><div class="wrap bar">
 <h1 class="brand"><svg aria-hidden="true" viewBox="0 0 62 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1 36h60M5 36V10L37 4v32M2 11l38-8M37 12l24 4M57 15v21M12 36V19h17v17M20 19v17M42 28h10M47 28v8"/></svg>A home for two</h1>
@@ -166,7 +264,7 @@ header .bar{width:var(--showcase);min-height:64px}
 <p class="lead">Imagine one person cooking while the other comes home. Where would it be easier to move past each other? What matters most to you?</p>
 <div class="grid two summary"></div>
 <form><fieldset><legend>My choice</legend>
-<label><input type="radio" name="choice" required value="A · Shower layout">A · Shower</label><label><input type="radio" name="choice" value="B1 · Crosswise bath">B1 · Crosswise bath</label><label><input type="radio" name="choice" value="B2 · Lengthwise bath">B2 · Lengthwise bath</label><label><input type="radio" name="choice" value="Still undecided">Still undecided</label>
+<label><input type="radio" name="choice" required value="A · Shower layout">A · Shower</label><label><input type="radio" name="choice" value="B1 · Crosswise bath">B1 · Crosswise bath</label><label><input type="radio" name="choice" value="B2 · Lengthwise bath">B2 · Lengthwise bath</label><label><input type="radio" name="choice" value="C · Ronda, Cebu">C · Ronda, Cebu</label><label><input type="radio" name="choice" value="Still undecided">Still undecided</label>
 </fieldset><textarea aria-label="Your comments" rows="3" maxlength="1800" placeholder="What would tip the balance? What would you change?"></textarea>
 <div class="row"><button type="submit">Copy feedback</button><p id="status" role="status">Paste your feedback into a message to the person who sent you this page. Nothing is sent automatically.</p></div></form>
 </div></section></main>
@@ -178,7 +276,7 @@ header .bar{width:var(--showcase);min-height:64px}
 <p>Drag to rotate. Pinch or scroll to zoom. Tap the same view again to reset it.</p></dialog>
 <script>
 const $=s=>document.querySelector(s), dialog=$('dialog');
-const labels=["A · Shower", "B1 · Across", "B2 · Along"];
+const labels=["A · Shower", "B1 · Across", "B2 · Along", "C · Ronda"];
 const pages=[
  ['hero',['The shower layout · Entrance on the right','The bath layout · Entrance near the middle'],['Step in from the terrace into a separate hall. The kitchen and dining table are to your left.','Moving the door 1.84 m towards the window gives the bathroom the full width of the house.']],
  ['storage','A shared wardrobe','A 60 cm wardrobe sits between the sofa and the kitchen. A mirror case sits below the shared rail. The bottom drawer has a solid front and holds clean clothes.'],
@@ -220,24 +318,32 @@ const pages=[
 ["realottoman", "Morning in the lounge", "Earlier timber finish study. Upholstery and wood tones are illustrative."],
 ["realkitchen", "Sunlight in the kitchen", "Earlier timber finish study. Consult the model for appliance positions and scale."],
 ["realbed", "Bed unfolded in daylight", "The long edge of the double bed runs parallel to the three platform drawers. Illustrative rendering."]];
-const order=[0,4,36,38,37,1,2,3,5,6,7,8,9,10,11,24,25,26,12,13,14,15,35,16,17,18,27,28,19,20,21,22,29,31,30,32,34,23,33];let side=0,frame=0;
+const standardOrder=[0,4,36,38,37,1,2,3,5,6,7,8,9,10,11,24,25,26,12,13,14,15,35,16,17,18,27,28,19,20,21,22,29,31,30,32,34,23,33];let side=0,frame=0,order=standardOrder;const guestOrder=[0, 4, 36, 38, 37, 1, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 35, 19, 20, 21, 22, 29, 31, 30, 32];
 const pick=(v,s)=>Array.isArray(v)?(v[s]??v[1]):v;
+const cebu={"0": ["hero", "Ronda · a private cabin for two", "A concept for western Cebu. This is a 3D design, with illustrative surroundings."], "4": ["plan", "Room for two", "A permanent bed on the left, a kitchenette and a folding table in the centre, a shower by the entrance. Main bed access from one side."], "36": ["guest", "Ready for the first night", "A 150 × 200 cm mattress, two reading lights and storage under the bed. The sofa is on the veranda."], "38": ["gear", "Back from snorkelling", "Rinse fins and hang swimwear by the side steps. Requires a water supply and drainage."], "37": ["office", "A desk by the window", "Open one leaf for a laptop. The kitchen, wardrobe and laundry make longer stays practical."], "1": ["storekit", "A wardrobe for guests", "The rail is for guests. The owner can lock personal belongings in a compartment in the bed base."], "8": ["kitchen", "Breakfast at home", "Two cooking zones and a sink. Budget for a kettle, rice cooker and a serviced drinking water filter."], "10": ["dine", "Dining indoors", "An 800 × 720 mm table for two folds away to clear the aisle."], "19": ["deck", "A shaded outdoor room", "Four seats on the left, a sofa on the right. A pale opaque canopy shades the deck."], "22": ["lounge", "A sofa on the veranda", "Bring the cushions and removable covers inside before heavy rain."], "29": ["porch", "At the door", "Wet footwear and umbrellas have their own drip tray."], "30": ["mesh", "Screened evenings", "The removable screen has magnetic seams. Stow it before high winds."], "32": ["roofshot", "Separate roofs", "The freestanding shade roof and drying rack travel separately. Wind loads and anchorage need local design."]};
 function entry(i,s){
+ const island=s===3;if(island)s=0;
  const alt=window.inColour?.(i,s);if(alt)return alt;
  let [name,title,desc]=pages[i].map(v=>pick(v,s));
  if(s===2){
   const changes={"0": ["Lengthwise bath · central entrance", "Same entry and terrace as the crosswise layout. Compare the bathrooms from above."], "12": ["Lengthwise bath", "A 1800 × 700 mm bath opposite the basin and toilet. A nominal 1820 mm bay leaves just 20 mm. Check the finished width before ordering."], "14": ["Water heater above the toilet", "Use the mirror cabinet for spare rolls. A paper holder, hand spray and brush are within reach. Keep the service valves accessible."], "15": ["Bathroom from above", "The model leaves 870 mm between tub and toilet. The basket sits beside the basin, clear of this route."]};if(changes[i])[title,desc]=changes[i];
   if(i===14)name='heater'
  }
- const prefix=i>=36?'a-':s===2&&[4,12,13,14,15,35].includes(i)?'c-':s?'b-':'a-';
+ if(island&&cebu[i])[name,title,desc]=cebu[i];
+ const prefix=island&&["hero", "plan", "deck", "mealout", "buffet", "lounge", "stair", "mesh", "roofshot", "porch", "gear", "guest", "office", "dine", "storekit"].includes(name)?'d-':i>=36?'a-':s===2&&[4,12,13,14,15,35].includes(i)?'c-':s?'b-':'a-';
  return ['views/'+prefix+name+'.webp',title,desc]
 }
 const list=[],switches=document.querySelectorAll('.switch');
 function figure(i,fixed){
- const node=document.createElement('figure');
+ const node=document.createElement('figure');node.dataset.page=i;
  if([4,19,23,33,34].includes(i)&&fixed==null)node.className=i===4?'full':'full outdoor';
  node.innerHTML='<button class="photo" type="button"><img alt=""></button><figcaption><h3></h3><p></p></figcaption>';
  const img=node.querySelector('img'),button=node.firstChild;
+ if(i===4){
+  const plate=document.createElement('div');plate.className='plan-plate';node.prepend(plate);plate.append(button);
+  const m=document.createElement('button');m.type='button';m.dataset.dim=fixed??'';
+  m.innerHTML='<svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1" y="2" width="24" height="12" rx="1.5"/><path d="M6 2v6m5-6v4m5-4v6m5-6v4"/></svg>Dimensions';plate.append(m);
+ }
  if(i>0){img.loading='lazy';img.decoding='async'}
  if(!i)img.fetchPriority='high';
  button.onclick=()=>{frame=i;if(fixed!=null)select(fixed);show();dialog.showModal();$('#close').focus({preventScroll:true})};
@@ -252,8 +358,8 @@ exterior.className='exterior';floor.className='floor';
 floor.querySelector('img').loading='eager';
 floor.querySelector('img').fetchPriority='high';
 $('#hero').prepend(exterior);$('#hero').append(floor);
-const layoutTitles=["A · Shower", "B1 · Bath across the end", "B2 · Bath along the wall"];
-const layoutText=["Enter on the right. The hall runs alongside the bathroom, with the shower in the far corner.", "The entrance moves 1.84 m towards the centre. The tub spans the end wall, with the basin opposite the toilet.", "Same central entrance as B1. The tub runs along the back wall, with the basin and toilet side by side."];
+const layoutTitles=["A · Shower", "B1 · Bath across the end", "B2 · Bath along the wall", "C · Ronda, Cebu"];
+const layoutText=["Enter on the right. The hall runs alongside the bathroom, with the shower in the far corner.", "The entrance moves 1.84 m towards the centre. The tub spans the end wall, with the basin opposite the toilet.", "Same central entrance as B1. The tub runs along the back wall, with the basin and toilet side by side.", "A stay for two. A 150 × 200 cm bed, hot shower and private shaded deck."];
 list.push(()=>{
  $('#hero h2').textContent=layoutTitles[side];
  $('#hero .facts p').textContent=layoutText[side];
@@ -275,11 +381,13 @@ for(const [n,heading,ids] of [
  ids.forEach(i=>section.lastChild.append(figure(i)));
  $('#tour').append(section)
 }
-$('.summary').append(figure(4,0),figure(4,1),figure(4,2));
+$('.summary').append(figure(4,0),figure(4,1),figure(4,2),figure(4,3));
 function select(s){
- const anchor=dialog.open?null:list.length&&Array.from(document.querySelectorAll('main figure')).find(f=>f.getBoundingClientRect().bottom>innerHeight*.42);
+ const anchor=dialog.open||document.querySelector('#measures[open]')?null:list.length&&Array.from(document.querySelectorAll('main figure')).find(f=>f.getBoundingClientRect().bottom>innerHeight*.42);
  const top=anchor?.getBoundingClientRect().top;
- side=s;window.changeHouse?.(s);
+ side=s;order=s===3?guestOrder:standardOrder;
+ if(!order.includes(frame))frame=0;
+ window.changeHouse?.(s);
  switches.forEach(group=>[...group.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s))));
  list.forEach(render=>render());
  if(dialog.open)show();
@@ -293,7 +401,7 @@ function show(){
  const [src,title,desc]=entry(frame,side);
  $('#big').src=src;$('#big').alt=title;
  $('#detail').innerHTML='<h3>'+title+'</h3><p>'+desc+'</p>';
- $('#count').textContent=(order.indexOf(frame)+1)+' / '+pages.length
+ $('#count').textContent=(order.indexOf(frame)+1)+' / '+order.length
 }
 function step(dir){frame=order[(order.indexOf(frame)+pages.length+dir)%pages.length];show()}
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').onclick=()=>dialog.close();
@@ -310,7 +418,7 @@ form.onsubmit=async e=>{
  try{await navigator.clipboard.writeText(value);statusLine.textContent='Copied. Paste it into a message to your friend.'}
  catch{let manual=$('#manual')||document.createElement('textarea');manual.id='manual';manual.readOnly=true;manual.setAttribute('aria-label','Feedback to copy');manual.value=value;form.append(manual);manual.select();statusLine.textContent='Copy the selected text and send it to your friend.'}
 }
-</script><script src="model/tour.js?v=dayplan9"></script><style>
+</script><script src="model/tour.js?v=cebu11"></script><style>
 #colours,#colours>div,#finishbar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
 #colours{padding:2px 0 16px;gap:10px;font:600 15px/1.3 system-ui}
 #colours button,#finishbar button,#liveFinish,#profiles{display:inline-flex;align-items:center;font:500 14px/1.3 system-ui;gap:7px;border:1px solid #c8d3cb;border-radius:50px;padding:9px 12px;color:#184438;background:#faf9f4}
@@ -381,11 +489,322 @@ const range=box.querySelector('input');
 range.oninput=()=>box.querySelector('#panel-move').setAttribute('transform','translate('+range.value*1.99+' 0)');
 range.oninput();
 function update(){
- const mm=side?720:700;
+ const mm=side===1||side===2?720:700;
  box.querySelector('#openingWidth').textContent=mm+t(' мм',' mm');
- box.querySelector('#doorway').textContent=labels[side]+t('. Проём в модели ','. Model opening ')+mm+t(' мм. Перегородка 100 мм. ',' mm. Model partition 100 mm. ')+(side?t('Полотно задвигается за скамью у входа.','The door slides behind the entry bench.'):t('Полотно задвигается вправо вдоль коридора, если смотреть из прихожей в санузел.','From the hall, the door slides to the right along the corridor.'));
+ box.querySelector('#doorway').textContent=labels[side]+t('. Проём в модели ','. Model opening ')+mm+t(' мм. Перегородка 100 мм. ',' mm. Model partition 100 mm. ')+((side===1||side===2)?t('Полотно задвигается за скамью у входа.','The door slides behind the entry bench.'):t('Полотно задвигается вправо вдоль коридора, если смотреть из прихожей в санузел.','From the hall, the door slides to the right along the corridor.'));
 }
 list.push(update);update()
 })();
 </script>
-</body></html>
+<script>
+(()=>{
+const els=[...document.querySelectorAll('#tour section')],titles=els.map(s=>[s.querySelector('.kicker').textContent,s.querySelector('h2').textContent]);
+const alt=[["RONDA · CEBU", "A getaway for two"], ["01", "Wardrobe"], null, null, null, null, null, ["06 · Veranda", "Under the tropical canopy"]];
+list.push(()=>{
+ els.forEach((s,i)=>{
+  const [a,b]=side===3&&alt[i]?alt[i]:titles[i];s.querySelector('.kicker').textContent=a;s.querySelector('h2').textContent=b;
+  const items=[...s.querySelectorAll('figure')];
+  items.forEach(f=>f.hidden=side===3&&!order.includes(+f.dataset.page));
+  s.hidden=items.every(f=>f.hidden);
+ });
+});
+})();
+(()=>{
+ const en=document.documentElement.lang==='en',t=(a,b)=>en?b:a,txt=s=>s.split('|')[+en],mm=t('мм','mm');
+ const pane=document.createElement('dialog');pane.id='measures';pane.setAttribute('aria-labelledby','m-title');
+ const tabs=['Дом|House','Проходы|Aisles','Кухня|Kitchen','Санузел|Bath','Вход|Entry','Комната|Living','Высоты|Heights','Терраса|Deck'];
+ const make=(a,i)=>'<button type="button" data-index="'+i+'">'+a+'</button>';
+ pane.innerHTML='<div class="m-head"><h2 id="m-title">'+t('Размеры','Dimensions')+' · '+mm+'</h2><button id="m-close" aria-label="'+t('Закрыть','Close')+'">×</button></div><div class="m-houses">'+labels.map(make).join('')+'</div><div class="m-tabs">'+tabs.map((a,i)=>make(txt(a),i)).join('')+'</div><div class="m-body"><div class="m-view"><div id="m-sketch"></div><div id="m-focus" aria-live="polite"></div></div><div id="m-list"></div></div>';
+ document.body.append(pane);
+ const listBox=$('#m-list'),sketch=$('#m-sketch');
+ let tab=0,index=0,rows=[],house=0,caption='';
+ const num=x=>String(x).replace('.',en?'.':',').replace(/^(\d)(\d{3})(?=[.,]|$)/,'$1 $2');
+ function data(){
+  const a=house===0||house===3,b=house===1,c=house===2,d=house===3,T=d?135:190,H=d?2700:2300,E=a?5300:3460,L=a?2250:2210,R=a?3050:2910;
+  const h=(label,x,X,z,kind='')=>rows.push([txt(label),x,z,X,z,kind]);
+  const v=(label,z,Z,x,kind='')=>rows.push([txt(label),x,z,x,Z,kind]);
+  rows=[];
+  switch(tab){
+  case 0:
+   h('Длина с фасадами|Overall length',-190,6810,-T);
+   v('Ширина с фасадами|Overall width',-T,2170+T,6810);
+   h('Между торцевыми стенами|Inside length',0,6620,1070);
+   v('Между продольными стенами|Inside width',0,2170,1970);
+   v('Продольная стена с отделкой|Long wall incl. finishes',-T,0,3300);
+   h('Торцевая стена с отделкой|End wall incl. finishes',-190,0,900);
+   h('До перегородки санузла|Left wall to bathroom wall',0,a?4220:4700,270);
+   h('Толщина перегородки|Bathroom partition',a?4220:4700,a?4320:4800,430);
+   h('От левого торца до входа внутри|Inside left wall to entry',0,E,2170);
+   h('От входа до правого торца внутри|Entry to inside right wall',E+900,6620,2170);
+   v('Полная ширина с настилом|Module and deck depth',-T,4810,5500,'site');
+   h('Ширина окна на террасу|Terrace window width',850,3250,2230);
+   v('Окно у кровати|Bed window',365,1805,-90);
+   caption=d?'Наружные стены в эскизе C имеют разную толщину. 135 мм вдоль дома нужно подтвердить расчётом каркаса, влаги и отделки.|The 135 mm long wall is a design allowance. Verify the frame, moisture control and finishes locally.':'Контур модуля без съёмных деталей. При ширине 2 550 мм запаса на упаковку до вашего предела нет.|Module without removable parts. At 2,550 mm there is no packing allowance within the project limit.';
+   break;
+  case 1:
+   if(a){
+    v('Коридор между стенами|Hall between walls',1300,2170,4550);
+    v('До лицевой стороны рамки|To the picture frame',1300,2137,4670);
+    v('Перед унитазом до стены|Toilet front to wall',600,1200,5410);
+    v('Перед раковиной до линии двери|Basin to doorway line',600,1200,4680);
+   }else{
+    v('От зеркала до скамьи|Mirror to bench',575,1460,4480);
+    v('От столешницы до коврика|Counter to doormat',625,1480,3910);
+    v(b?'Унитаз — раковина|Toilet to basin':'Унитаз — ванна|Toilet to tub',b?600:700,1570,b?5360:5280);
+   }
+   if(a)h('Проём санузла|Bathroom opening',4450,5150,1250);else v('Проём санузла|Bathroom opening',710,1430,4750);
+   if(a)v('До подвесной корзины в проекции|To the projected hamper edge',600,1123,5460);
+   v('Стол сложен, до фасада столика|Counter to folded tabletop',625,2063,2460);
+   v('Стол раскрыт для ужина|Counter to open dining table',625,1380,2460,'eat');
+   v('Открыта одна половина|Counter to half-open table',625,1740,2460,'work');
+   h('Подиум — край стола|Platform to table edge',1600,L,1670,'eat');
+   h(a?'Стол — угол перегородки по длине|Table to partition along house':'Стол — ближний край коврика|Table to doormat',R,a?4220:3490,1530,'eat');
+   caption='Между указанными кромками. Выступы ручек, стулья и открытые дверцы могут уменьшить проход. В проёмах ещё нет поправки на коробку.|Distances between named edges. Handles, chairs, open doors and door frames can reduce the clearance.';
+   break;
+  case 2:
+   h('Длина столешницы|Worktop length',2200,4220,320);
+   v('Глубина столешницы|Worktop depth',0,625,3150);
+   v('От столешницы до стены|Counter to opposite wall',625,2170,3210);
+   h('Левый торец — начало кухни|Left wall to kitchen',0,2200,390);
+   h('До правого торца от кухни|Kitchen end to right wall',4220,6620,235);
+   if(!a)h('Между кухней и санузлом|Utility bay by kitchen',4220,4700,330);
+   h('Секция с ящиками|Drawer unit',2200,2700,590);h('Ниша холодильника|Fridge bay',2700,3300,590);
+   h('Тумба мойки|Sink cabinet',3300,3750,590);h('Место под посудомойку|Dishwasher bay',3750,4200,590);
+   h('Панель на две конфорки|Two-zone hob',2370,2670,300);
+   h('От шкафа до панели|Wardrobe to hob',2200,2370,270);
+   h('Рабочая зона между плитой и мойкой|Hob to sink rim',2670,3325,300);
+   h('Ширина мойки по борту|Sink incl. rim',3325,3725,390);
+   h('От мойки до торца столешницы|Sink rim to counter end',3725,4220,270);
+   h('Окно над мойкой|Window over sink',3025,4025,-65);
+   caption='Последние 20 мм кухни занимает добор. Размеры ниш не учитывают требования производителя техники к вентиляции.|A 20 mm filler finishes the run. Check appliance ventilation allowances before ordering.';
+   break;
+  case 3:{
+   const x=a?4320:4800,z=a?1200:2170,k=a?4665:b?5360:6090,w=a?5410:b?5360:5280;
+   h('Санузел вдоль дома|Bathroom along house',x,6620,a?840:1080);
+   v('Санузел поперёк дома|Bathroom across house',0,z,x+110);
+   if(a){h('Душевой поддон|Shower tray width',5845,6620,480);v('Длина поддона|Tray length',0,1200,6330);v('Между торцевыми стойками душа|Shower between posts',584,1184,5836)}
+   else{
+    if(b){v('Длина ванны|Tub length',185,1985,6300);h('Ширина ванны|Tub width',5920,6620,875);v('Полка в изголовье|End ledge',0,185,6220);v('Вторая полка|Other ledge',1985,2170,6220)}
+    else{h('Длина ванны|Tub length',4810,6610,350);v('Ширина ванны|Tub width',0,700,5350);h('Зазор с каждого торца|Gap at each end',4800,4810,300)}
+   }
+   v(a?'От чаши до стены|Toilet front to wall':b?'Унитаз — раковина|Toilet to basin':'Унитаз — ванна|Toilet to tub',c?700:600,a?1200:1570,w);
+   h('От оси унитаза влево по плану|WC axis to left boundary',a?4990:4800,w,c?1830:324);
+   h('От оси унитаза вправо по плану|WC axis to right boundary',w,a?5827:b?5920:5765,c?1830:324);
+   h('Ширина раковины|Basin width',k-325,k+325,a?230:1840);
+   v('Глубина раковины|Basin depth',a?0:1570,a?600:2170,k);
+   h('Стиральная машина|Washer width',k-300,k+300,a?482:1660);
+   v('Машина с закрытым люком|Washer incl. closed door',a?85:1589,a?581:2085,k+75);
+   v('Зазор за машиной|Behind washer',a?0:2085,a?85:2170,k);
+   if(a)h('Подвесная корзина|Wall hamper',5190,5650,1160);else h('Корзина рядом с машиной|Basket by washer',k+341,k+511,1870);
+   caption=c?'Под ванну остаётся всего 20 мм суммарно. До заказа сверьте размеры после плитки, подводы и возможность занести чашу.|Only 20 mm total spare length. Verify finished tiling, plumbing and the delivery route.':'Замеры по модели. Ход люка, доступ к сифону и демонтаж машины требуют проверки по конкретной технике.|Check the hatch swing, trap access and washer removal against the appliance drawings.';
+   break}
+  case 4:
+   h('Проём входной двери|Entrance opening',E,E+900,2220);
+   if(a){v('Ширина коридора|Hall width',1300,2170,5000);h('Длина вдоль перегородки|Hall to bench front',4220,6240,1490);v('Ширина скамьи|Bench width',1300,1800,6400);h('Глубина сиденья|Seat depth',6240,6610,1520);v('Ширина пенала|Utility cabinet width',1800,2170,6400);h('Глубина корпуса|Cabinet carcass depth',6258,6620,2010);h('Антресоли над проходом|Overhead run',3290,5300,1960);h('Дверь в санузел|Bathroom opening',4450,5150,1245)}
+   else{v('От зеркала до сиденья|Mirror to seat',575,1460,4480);v('Ширина скамьи|Bench width',1460,2140,4500);h('Глубина сиденья|Seat depth',4365,4695,1760);h('Ширина пенала|Utility cabinet width',4220,4700,240);v('Глубина до зеркала|To mirror face',0,575,4450);v('Дверь в санузел|Bathroom opening',710,1430,4750);h('Ширина коврика|Mat width',3490,4340,1850);v('Глубина коврика|Mat depth',1480,2150,3830)}
+   caption='Проёмы указаны между стенами. Перед покупкой дверей проверьте чистый проход после монтажа коробки и пенала.|Wall openings. Check clearances after fitting the frames and sliding door pocket.';break;
+  case 5:
+   h('Подиум вдоль дома|Platform along house',0,1600,1210);
+   v('Подиум поперёк дома|Platform across house',0,2170,1280);
+   if(!d){h('Длинная подушка|Chaise width',10,910,750);
+   v('Длина оттоманки|Chaise length',364,1798,370);
+   h('Короткое сиденье|Short seat width',918,1590,670);
+   v('Глубина сиденья|Short seat depth',364,978,1200);}
+   h('Ширина матраса|Mattress width',d?50:110,d?1550:1490,810,'bed');
+   v('Длина матраса|Mattress length',d?25:55,d?2025:1935,800,'bed');
+   h('Гардероб|Wardrobe width',1600,2200,350);v('Корпус гардероба|Wardrobe body depth',0,580,1910);
+   h('Ширина обеденного стола|Dining table width',L,R,1750,'eat');v('Глубина стола|Dining table depth',1380,2100,2510,'eat');
+   caption=d?'Постоянная кровать. Основной подход с одной стороны, за ящиками нужно оставить проход.|Fixed bed with access mainly from one side. Keep the drawer area free.':'Размер матраса в 3D — 1 380 × 1 880 мм. Габарит механизма проверяют отдельно.|The model mattress is 1,380 × 1,880 mm. Check the lifting mechanism separately.';break;
+  case 6:
+   // Section ordinate is measured down from the finished ceiling.
+   const y=(s,lo,hi,x)=>v(s,H-hi,H-lo,x);
+   y('Чистая высота до потолка|Floor to ceiling',0,H,1870);
+   y('Модуль от низа рамы до верха кровли|Base underside to high roof edge',-210,H+321.5,6870);
+   y('Высота подиума|Platform height',0,180,1380);
+   y('Над подиумом до потолка|Above platform to ceiling',180,H,1020);
+   y('Над подиумом под антресолью|Above platform under locker',180,2092,440);
+   y('Верх матраса от пола|Mattress top above floor',0,d?600:755,800,'bed');
+   y('Низ окна у матраса|Bed window sill',0,950,1250);
+   y('Столешница кухни|Kitchen worktop height',0,880,3000);
+   y('Рабочая ниша до верхних шкафов|Counter to upper cabinets',880,1490,3440);
+   y('Стол у окна|Dining table height',0,740,2460,'eat');
+   y('Проём входной двери|Entrance opening height',0,2100,E+450);
+   y('Под антресолью в прихожей|Under entry overhead',0,a?2000:2110,a?5050:3990);
+   y('Верх сиденья с подушкой|Seat with cushion',0,a?468:485,a?6370:4540);
+   y('Внутри пенала для уборки|Inside cleaning bay',a?326:406,a?1626:1706,a?6460:4430,'tool');
+   y('Проём санузла от основного пола|Bath opening above main floor',0,2040,a?4750:4750);
+   y('Раковина от пола санузла|Basin above bathroom floor',20,990,5620);
+   y('Высота стиральной машины|Washer height',20,865,5520);
+   caption='Схематическая развёртка. Отметка 0 — пол комнаты. Плитка санузла выше на 20 мм. Съёмное оборудование и основание участка исключены.|Schematic elevation. Room floor is zero. Bath floor is 20 mm higher. Excludes removable fittings and site supports.';break;
+  case 7:
+   h('Длина настила|Deck length',-190,6810,2360);v('Глубина настила|Deck depth',2360,4810,3150);
+   if(d)v('Вставка от дома до настила|Deck connector',2305,2360,3900);
+   h('Шаг колонн по осям|Column centres',2215,4565,4750);
+   h('Главная лестница|Front stair width',2265,4515,5170);
+   h('Между гранями колонн|Between column faces',2262,4518,4720);
+   v('Боковая лестница|Side stair width',3280,4480,7200);
+   v('Шаг ступеней по горизонтали|Step run',4810,5130,2880);
+   h('Диаметр стола|Table diameter',530,1530,3545);
+   caption='Размеры настила и ступеней. Кровля, ограждения и площадки выходят за эти линии. Терраса перевозится отдельно.|Deck and tread dimensions. Roof, rails and landings project beyond them. Transport the terrace separately.';
+  }
+  return {a,b,c,d,T,H,E,L,R}
+ }
+ function paint(){
+  const {a,b,c,d,T,H,E,L,R}=data();
+  index=Math.min(index,rows.length-1);
+  const [name,x1,y1,x2,y2,k]=rows[index],dist=Math.abs(x2-x1+y2-y1);
+  let [x,y,w,ht]=[[-640,-700,7900,3540],[-250,-360,7350,2970],[1400,-400,3370,1530],[a?3970:4450,-330,a?3050:2540,a?1890:2830],[a?3920:3140,a?950:-310,a?3160:2040,a?1780:2940],[-370,-300,3930,2840],[-500,-690,8000,H+1250],[-630,2040,8780,4050]][tab];
+  if(k==='site'){x=-600;y=-550;w=7900;ht=5660}
+  if(tab===2&&(x1<1560||x2>4510||y2>1000))[x,y,w,ht]=[-440,-610,7650,3390];
+  if(tab===4&&!a&&x1<3140)x=3070;
+  if(tab===4&&a&&x1===3290){x=2880;w=4380;ht=2070;y=700}
+  const out=[],wall='#204b40',floor='#f3e5cd',wet='#d5e8e4',green='#679587',wood='#cca771',paper='#fffdf8',red='#aa4626',edge='#58776e';
+  const rect=(u,v,l,h,col=paper,r=0,stroke=edge)=>out.push('<rect x="'+u+'" y="'+v+'" width="'+l+'" height="'+h+'" rx="'+r+'" fill="'+col+'" stroke="'+stroke+'" stroke-width="9"/>');
+  const oval=(u,v,l,h,col=paper)=>out.push('<ellipse cx="'+u+'" cy="'+v+'" rx="'+l+'" ry="'+h+'" fill="'+col+'" stroke="'+edge+'" stroke-width="10"/>');
+  const line=(u,v,l,h,color=wall,n=12)=>out.push('<path d="M'+u+' '+v+'L'+l+' '+h+'" stroke="'+color+'" stroke-width="'+n+'"/>');
+  if(tab===6){
+   const bar=(x,lo,r,hi,col)=>rect(x,H-hi,r,hi-lo,col);
+   bar(-190,-210,7000,0,wall);bar(-190,0,190,H,wall);bar(6620,0,190,H,wall);
+   bar(-190,H,7000,H+215,wall);out.push('<path fill="#60847a" d="M-190 -215v-30l7000 -76.5V-215Z"/>');
+   bar(0,0,1600,180,wood);bar(0,2092,1600,2300,paper);
+   if(d)bar(50,400,1500,600,green);else if(k==='bed')bar(110,595,1380,755,green);else bar(12,180,1575,655,green);
+   bar(1600,0,600,2300,paper);bar(-190,950,190,2100,wet);line(0,H-950,1250,H-950,edge);
+   bar(2200,0,2020,840,paper);bar(2200,840,2020,880,wood);bar(2200,1490,2020,2300,paper);
+   bar(a?3290:3460,a?2000:2110,a?2010:900,2300,wood);
+   if(k==='eat')bar(L,718,R-L,740,green);
+   if(k==='tool')bar(a?6260:4220,a?326:406,350,a?1626:1706,green)
+   else bar(a?6240:4365,0,330,a?468:485,green);
+   if(index>=15){bar(4800,0,1820,20,wet);bar(5250,20,600,865,paper);oval(5550,H-440,197,197,wet);bar(5225,890,650,990,wood)}
+  }else if(tab===7){
+   rect(-190,2360,7000,2450,floor);
+   for(let i=0;i<3;i++){rect(2265,4810+i*320,2250,316,wood);rect(6810+320*i,3280,316,1200,wood)}
+   for(const u of [-135,2215,4565,6755])rect(u-47,4703,94,94,wall);
+   for(const u of [490,1570])for(const z of [3010,4080])rect(u-290,z-290,580,580,green,112);
+   oval(1030,3545,500,500,paper);rect(a?3250:4640,2490,1620,696,green,100);
+   rect(E,2280,900,86,wall);
+  }else{
+   rect(-190,-T,7000,2170+2*T,wall);rect(0,0,6620,2170,floor);
+   if(k==='site'){rect(-190,2360,7000,2450,wood);if(d)rect(-190,2305,7000,55,wood)}
+   rect(E,2165,900,T+12,floor);rect(850,2173,2400,T-8,wet);rect(-190,365,190,1440,wet);rect(3025,-T,1000,T,wet);
+   rect(0,0,1600,2170,'#e5c79f');rect(0,0,1600,350,wood);
+   if(d){rect(50,25,1500,2000,paper,50);rect(50,1480,1500,332,green);for(const u of [100,815])rect(u,68,668,338,wet,62)}else if(k==='bed')rect(110,55,1380,1880,paper,80);
+   else{rect(10,364,900,1434,green,52);rect(918,364,672,614,green,52);rect(32,375,1542,157,wall,39)}
+   rect(1600,0,600,580,paper);
+   for(let u of [2200,2700,3300,3750])rect(u,0,u===2200?500:u===2700?600:450,625,paper);
+   rect(4200,0,20,625,wood);rect(2370,59,300,490,wall,21);
+   for(let z of [183,418])oval(2520,z,93,93,wall);
+   rect(3325,110,400,430,wet,23);oval(3525,303,22,22,wall);
+   rect(1600,2100,1650,70,wood);const near=k==='eat'?1380:k==='work'?1740:2063;rect(L,near,R-L,2100-near,wood,8);
+   if(k==='eat')line(L,1740,R,1740);
+   if(a){
+    rect(4220,0,100,1200,wall);rect(4220,1200,230,100,wall);rect(5150,1200,1470,100,wall);
+    rect(4320,0,2300,1200,wet);rect(5845,0,775,1200,'#a6cfc8');line(5827,0,5827,584);line(5845,0,6620,1200,edge,7);line(5845,1200,6620,0,edge,7);
+    rect(6240,1300,370,500,green);rect(6258,1800,362,370,paper);rect(5190,1123,460,77,wood);
+    rect(4350,2140,392,30,wood);rect(5410,1430,690,685,'#ce916b',8)
+   }else{
+    rect(4700,0,100,710,wall);rect(4700,1430,100,740,wall);rect(4800,0,1820,2170,wet);
+    rect(4220,0,480,558,paper);rect(4264,558,392,17,edge);rect(4365,1460,330,680,green);
+    rect(3490,1480,850,670,'#ce916b',14);
+    if(b){rect(5920,0,700,2170,wood);rect(5920,185,700,1800);rect(6000,245,540,1660,wet,206)}
+    else{rect(4810,0,1800,700);rect(4890,60,1640,580,wet,206)}
+   }
+   const wx=a?5410:b?5360:5280,sx=a?4665:b?5360:6090;
+   rect(wx-260,c?2050:0,520,120,edge);oval(wx,c?1810:360,180,240);oval(wx,c?1810:360,126,161,wet);
+   rect(sx-325,a?0:1570,650,600,paper);oval(sx,a?338:1832,242,173,wet);
+   if(!a)rect(sx+341,1715,170,420,wood);
+   if(tab===3&&index>=rows.length-4&&index<rows.length-1)rect(sx-300,a?85:1589,600,496,'#557a7299',17)
+   if(tab===4&&a&&index===6)rect(3290,1810,2010,360,'#a9c7b7cd')
+  }
+  const vertical=x1===x2;
+  // Dimension ticks are in screen pixels at every scale. Keep the label off short spans.
+  const px=Math.max(w/sketch.clientWidth,ht/sketch.clientHeight),r=px*5;
+  const V=vertical?1:0,U=1-V,dx=(x1+x2)/2,dy=(y1+y2)/2;
+  for(const [color,weight] of [[paper,5],[red,2.6]]){
+   line(x1,y1,x2,y2,color,px*weight);
+   for(const [u,v] of [[x1,y1],[x2,y2]])line(u-r*V,v-r*U,u+r*V,v+r*U,color,px*weight)
+  }
+  const pad=34*px,base=13*px;
+  const lx=Math.max(x+pad,Math.min(x+w-pad,dx+(vertical?(dx>x+w*.61?-1:1)*41*px:0)));
+  const ly=Math.max(y+base,Math.min(y+ht-base,dy+(!vertical?(dy>y+ht*.6?-1:1)*22*px:0)));
+  out.push('<g transform="translate('+lx+' '+ly+') scale('+px+')"><rect x="-32" y="-12" width="64" height="24" rx="6" fill="'+red+'"/><text text-anchor="middle" y="5" fill="white" style="font:650 14px system-ui">'+num(dist)+'</text></g>');
+  sketch.innerHTML='<svg width="100%" height="100%" role="img" aria-label="'+name+' '+num(dist)+' '+mm+'" viewBox="'+[x,y,w,ht].join(' ')+'">'+out.join('')+'</svg>';
+  $('#m-focus').innerHTML='<span>'+name+'</span><b>'+num(dist)+' '+mm+'</b>';
+ }
+ function refresh(){
+  house=side;data();index=Math.min(index,rows.length-1);
+  for(const [selector,n] of [['.m-tabs',tab],['.m-houses',house]])Array.from($(selector).children).forEach((btn,i)=>btn.setAttribute('aria-pressed',i===n));
+  listBox.innerHTML=rows.map(([name,x,y,X,Y],i)=>make('<span>'+name+'</span><b>'+num(Math.abs(X-x+Y-y))+'</b>',i)).join('')+'<p>'+txt(caption)+'</p><p>'+t('Размеры эскиза в миллиметрах. Для изготовления нужны рабочие чертежи и обмеры.','Concept dimensions in millimetres. Verify against shop drawings and site measurements.')+'</p>';
+  listBox.scrollTop=0;highlight()
+ }
+ function highlight(){
+  listBox.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index));paint()
+ }
+ pane.onclick=e=>{
+  const el=e.target.closest('button');if(!el)return;
+  const n=+el.dataset.index;
+  if(el.id==='m-close')return pane.close();
+  if(el.parentElement===listBox){index=n;highlight();return}
+  index=0;
+  if(el.parentElement.matches('.m-houses'))select(n);else tab=n;
+  refresh()
+ };
+ function openSizes(i){if(i!=null&&i!==side)select(i);index=tab=0;pane.showModal();refresh()}
+ new ResizeObserver(()=>{if(pane.open)paint()}).observe(sketch);
+ document.querySelectorAll('[data-dim]').forEach(b=>b.onclick=()=>openSizes(b.dataset.dim===''?null:+b.dataset.dim));
+ const enlarge=document.createElement('button');enlarge.id='m-photo';enlarge.textContent=t('План с размерами','Dimensions');enlarge.onclick=()=>openSizes();$('#detail').before(enlarge);
+ new MutationObserver(()=>{enlarge.hidden=frame!==4}).observe($('#detail'),{childList:true});
+})();
+
+(()=>{
+ const en=document.documentElement.lang==='en',t=(a,b)=>en?b:a;
+ const intro=document.createElement('aside'),check=document.createElement('details');
+ intro.className='island';check.className='transport';
+ $('#tour').after(check);$('#tour section').after(intro);
+ const notes=[
+ ['Два гостя на заезд','Two overnight guests','Постоянная кровать 150 × 200 см и горячий душ. Четыре кресла на веранде нужны для обеда с друзьями. Внутри к кровати подходят с одной стороны. Для нескольких домиков расположите входы вразбежку и разверните экраны к соседям.','A permanent 150 × 200 cm bed and hot shower. Four seats on the veranda are for dining with friends. The bed has one-sided access. For multiple cabins stagger entrances and face side screens towards neighbours.'],
+ ['От выходных до долгой поездки','From weekends to longer stays','Для коротких заездов — самостоятельное заселение, блэкаут и сушка снаряжения. Для долгих — стол у окна, шкаф, стирка и кондиционер. До публикации объявления замерьте Wi-Fi вечером, проверьте резервное питание роутера, место для скутера и реальное время поездки до Моалбоала.','Plan for self check-in, blackout blinds and gear drying. For long stays keep the desk, storage, laundry and AC. Before listing, test evening Wi-Fi and router backup, confirm scooter parking and time the actual trip to Moalboal.'],
+
+ ['Тень до стекла','Shade before glass','Основное место для обеда — на веранде. Над столом светлая непрозрачная кровля, у торца наклонные ламели, спереди сворачиваемые экраны. Торец с ламелями выбирайте по послеполуденному солнцу на участке. Оба входа свободны.','The main dining area sits under an opaque pale roof. End louvers and roll-up front shades intercept low sun. Choose the louvered end after checking the afternoon sun on site. Both entrances stay clear.'],
+ ['Ветер и влажность','Breeze and humidity','Для проветривания нужны открывающиеся окна с сетками со стороны кухни и террасы. На веранде — настенный вентилятор. В жару окна закрывают, включают инверторный кондиционер с осушением. Приток свежего воздуха и отдельную вытяжку душа и кухни рассчитывают независимо от кондиционера.','Specify opening windows with screens on the kitchen and deck sides. A wall fan serves the deck. In muggy weather close windows and use a dehumidifying inverter AC. Size fresh air and separate shower and kitchen exhaust independently of AC.'],
+ ['Ливень и тайфун','Rain and typhoons','Вода с навеса идёт в передний жёлоб и в отвод сбоку от лестницы. У душа — вытяжка наружу. Перед штормом убирают мебель, сетки и шторы. Крепления навеса, подъём ветром, связи и анкеровку рассчитывает местный инженер. Высоту опор назначают после проверки подтопления участка.','Canopy runoff goes to a front gutter and a downpipe clear of the stairs. Exhaust the shower outdoors. Stow furniture, mesh and blinds before storms. A local engineer must check uplift, bracing, canopy connections and anchorage. Set floor elevation after checking local flood exposure.'],
+ ['Что запросить на Себу','What to quote in Cebu','Для навеса 6° запросите у DN Steel в Мандауэ светлый Twin Hi-Rib 950 с доставкой в Ронду. Для пологой крыши дома нужен отдельный узел и материал под 3% уклона. Для сухих стен внутри — HardieFlex Wall 6 мм, для мокрых зон — HardieFlex Pro 6 мм с отдельной гидроизоляцией.','Ask DN Steel in Mandaue for pale Twin Hi-Rib 950 delivered to Ronda for the 6° canopy. The main 3% roof needs its own low-slope system. Consider HardieFlex Wall 6 mm inside dry areas and HardieFlex Pro 6 mm with separate waterproofing in wet areas.'],
+ ['На чём сэкономить','Where to save','Душ и кухня используют разводку варианта А. Для сметы сравните два предложения на стандартные алюминиевые окна, оцинкованный каркас и листовую обшивку. Под мойкой лучше алюминиевый корпус. Вблизи моря запросите письменную гарантию для солёного воздуха. Стоимость, наличие и доставка не подтверждены.','The shower and kitchen share A’s plumbing layout. Compare two delivered quotes for standard aluminium windows, galvanized framing and sheet cladding. Consider an aluminium sink cabinet. Near salt spray, ask for a written coastal warranty. Prices, stock and delivery are unconfirmed.'],
+ ['Перед заказом','Before ordering','Проверьте координаты участка в HazardHunterPH и требования муниципалитета Ronda. Внутри оставили 2 170 мм за счёт продольных стен по 135 мм. Это место под все слои, а не готовый состав. Для кондиционируемого дома требуется проверка конденсата, герметичности и защиты от термитов.','Check the lot in HazardHunterPH and consult Ronda’s building official. Keeping 2,170 mm clear leaves 135 mm per long wall for the entire assembly. Verify condensation control, air sealing, termite protection and structural performance before fabrication.']
+ ];
+ const cards=ns=>'<div class="stay-grid">'+ns.map(n=>'<div><h3>'+n[+en]+'</h3><p>'+n[+en+2]+'</p></div>').join('')+'</div>';
+ intro.innerHTML='<div class="kicker">RONDA · CEBU</div><h2>'+t('Между морем и домом','A base for days by the sea')+'</h2>'+cards(notes.slice(0,2))+'<details><summary>'+t('Для владельца · климат, материалы и обслуживание','For owners · climate, materials and upkeep')+'</summary>'+cards(notes.slice(2))+'</details>';
+ const widths=[2550,2550,2550,2440],heights=[2831.5,2831.5,2831.5,3231.5];
+ const fields=[['Ширина с защитой','Packed width'],['Длина с защитой','Packed length'],['Высота груза','Packed height'],['От дороги до низа груза','Road to load underside']];
+ check.innerHTML='<summary>'+t('Проверка габаритов перед перевозкой','Transport dimensions and checks')+'</summary><p id="nominal"></p><p>'+t('До сборки сделайте образец угла со всеми слоями и крепежом. Отнимите от наружного размера суммы наружных слоёв с обеих сторон — получите размер по внешним граням каркаса. Проверьте диагонали и отвес, повторите замеры после обшивки, кровли и упаковки.','Build a corner sample with actual layers and fasteners. Deduct both outside build-ups from the finished limit to set the outside frame size. Check diagonals and plumb, then remeasure after cladding, roofing and wrapping.')+'</p><p>'+t('Террасу, ступени и навес снимают. Проверьте вывеску, жёлоба, отливы, ручки, кронштейны и наружный блок. Поставьте две параллельные вертикальные плоскости по крайним выступам всей длины. Измерьте ширину снизу, посередине и у крыши, у торцов и через каждый метр. Выступы с разных сторон могут находиться в разных местах. Аналогично проверьте длину.','Detach the deck, steps and canopy. Check sign, gutters, flashing, handles, brackets and AC unit. Establish parallel vertical planes at the outermost points along the full length. Check bottom, middle and roof at both ends and every metre. Opposite extremes may be at different stations. Repeat for length.')+'</p><div class="trip">'+fields.map((f,i)=>'<label>'+f[+en]+', '+t('мм','mm')+'<input type="number" min="1" step="any" inputmode="decimal"></label>').join('')+'</div><output aria-live="polite"></output><p>'+t('Это арифметика по исходным размерам, без допуска на ошибку. Перевозчик должен письменно подтвердить платформу, полный габарит машины с грузом, массу и нагрузки на оси, маршрут, разрешения и грузоподъёмность крана при рабочем вылете.','Arithmetic only, with no allowance for measurement uncertainty. Obtain written confirmation of platform size, loaded vehicle dimensions, mass, axle loads, route, permits and crane capacity at the required reach.')+'</p>';
+ const inputs=[...check.querySelectorAll('input')];
+ check.querySelector('#nominal').insertAdjacentHTML('afterend','<p>'+t('За плоскость фасада выступают вывеска на 30 мм и задний жёлоб на 134 мм в А, Б1 и Б2. В C дополнительно снять козырёк заднего окна и вынести стойку ополаскивания. Перед изготовлением согласуйте чертёж модуля именно в транспортном виде.','In A, B1 and B2 the sign projects 30 mm and the rear gutter 134 mm. In C also remove the rear window canopy and pack the rinse station separately. Agree a transport drawing before fabrication.')+'</p>');
+ check.oninput=()=>{
+  const [w,l,h,p]=inputs.map(el=>el.valueAsNumber);
+  const line=(val,max,ru,eng)=>t(ru,eng)+' · '+(val>max?t('превышение ','over by '):t('остаток ','remaining '))+Math.abs(Math.round((max-val)*10)/10)+t(' мм',' mm');
+  check.querySelector('output').textContent=[w>0&&line(w,side===3?2500:2550,'Ширина','Width'),l>0&&line(l,7000,'Длина','Length'),p>0&&h>0&&line(h+p,4000,'По высоте до 4 м','Height to 4 m')].filter(Boolean).join('\n')
+ };
+ let previous=-1;
+ function sync(){
+  const tropical=side===3;
+  if(location.protocol!=='file:'&&location.hash==='#ronda'&&!tropical&&previous===3)history.replaceState(null,'',location.pathname);
+  const lang=document.querySelector('.lang');
+  if(lang)lang.href=lang.getAttribute('href').split('#')[0]+(tropical?'#ronda':'');
+  intro.hidden=!tropical;
+  if(tropical)intro.after(check);else $('#tour').before(check);
+  const lead=document.querySelector('#choice .lead');
+  lead.dataset.original??=lead.textContent;
+  lead.textContent=tropical?t('Представьте выходные в Ронде. Что вам важнее в доме на двоих — большая кровать, просторная терраса или ванна?','Picture a weekend in Ronda. What matters most for two guests — the bed, the private veranda or a bathtub?'):lead.dataset.original;
+  const brand=document.querySelector('.brand');
+  const word=brand.lastChild;if(word.nodeType===3){brand.dataset.name??=word.textContent;word.textContent=tropical?'Ronda House':brand.dataset.name}
+
+  $('#hero .scale').textContent=tropical?t('Дом 7 × 2,44 м · Терраса 7 × 2,45 м','House 7 × 2.44 m · Deck 7 × 2.45 m'):t('Дом 7 × 2,55 м · Терраса 7 × 2,45 м','House 7 × 2.55 m · Terrace 7 × 2.45 m');
+  if(previous===side)return;previous=side;
+  inputs.forEach((el,i)=>{el.value='';el.placeholder=[widths[side],7000,heights[side],'—'][i]});check.oninput();
+  $('#nominal').textContent=labels[side]+' · 7 000 × '+widths[side]+' × '+heights[side]+t(' мм в модели без съёмных деталей. ',' mm in the model without detachable parts. ')+(tropical?t('Для Себу проверяйте предел 2 500 мм и ширину конкретной машины. При выступе за её ширину может потребоваться разрешение. До 4 м на платформу и подкладки остаётся всего 768,5 мм. Нужна проверка низкой платформы или перевозки частями.','For Cebu check the 2,500 mm limit and actual truck width. Overhang can require a permit. Only 768.5 mm remains below 4 m for the deck and packing. Check a low loader or sectional shipping.'):t('Проектные пределы с упаковкой — 7 000 × 2 550 мм. Для сборки с запасом рассмотрите 6 980 × 2 520 мм до упаковки. Это потребует пересчёта стен и планировки. До 4 м по высоте для платформы и подкладок остаётся 1 168,5 мм.','Project limits including packing are 7,000 × 2,550 mm. A proposed 6,980 × 2,520 mm before packing requires redesign. Deck and blocking allowance below 4 m is 1,168.5 mm.'));
+ }
+ list.push(sync);sync()
+})();
+
+if(location.hash==='#ronda'||location.search.includes('layout=ronda'))select(3)
+addEventListener('hashchange',()=>{if(location.hash==='#ronda')select(3)})
+</script></body></html>
