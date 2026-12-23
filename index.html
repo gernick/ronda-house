@@ -369,7 +369,7 @@ function entry(i,s){
    if(i===19){desc="Боковая лестница шириной 1 200 мм сдвинута к дому на 819 мм. Поручень крепится к стойке навеса. Со стороны сада край открыт. До строительства проверьте ограждение, крепление и ход двери."}
    if(i===5)name="hall13";
    if(i===7){name="high13";title="Хранение над скамьёй";desc="Шов и ручки повторяют нижний ряд. Створки 494 и 365 мм открываются по отдельности к боковым стенам до 85°. Внутри — лёгкие сезонные вещи."}
-   if(i===8){name="kitchen13";title="Два шкафа под кондиционером";desc="Встроенный шкаф выступает на 70 мм, полки глубиной 100 мм. Г-образный верх продолжает подсветку за угол без ниши в стене. Глубина 160 мм, полка 125 мм. В 3D переключайте варианты и открывайте соседние дверцы по очереди. Перед заказом проверьте ход петель, обслуживание и направление воздуха по инструкции к блоку."}
+   if(i===8){name="kitchen13";title="Два шкафа под кондиционером";desc="Встроенный шкаф выступает на 70 мм, полки глубиной 100 мм. В Г-образной кухне по обе стороны угла оставлено по 78 мм. Подсветка поворачивает вместе со шкафами. Глубина 160 мм, полка 125 мм. В 3D переключайте варианты и открывайте соседние дверцы по очереди. Перед заказом проверьте ход петель, обслуживание и направление воздуха по инструкции к блоку."}
   }
   if(mirrored&&["a-buffet", "a-deck", "a-hero", "a-lounge", "a-mealout", "a-mesh", "a-porch", "a-roofshot", "a-stair", "a-winter", "b-buffet", "b-deck", "b-hero", "b-lounge", "b-mealout", "b-mesh", "b-porch", "b-roofshot", "b-stair", "b-winter", "d-buffet", "d-deck", "d-hero", "d-lounge", "d-mealout", "d-mesh", "d-porch", "d-roofshot", "d-stair"].includes(prefix+name))name+='-left';
  return ['views/'+prefix+name+'.webp',oriented(title),oriented(desc)]
@@ -467,7 +467,7 @@ form.onsubmit=async e=>{
  try{await navigator.clipboard.writeText(value);statusLine.textContent='Скопировано. Вставьте отзыв в сообщение автору.'}
  catch{let manual=$('#manual')||document.createElement('textarea');manual.id='manual';manual.readOnly=true;manual.setAttribute('aria-label','Текст для копирования');manual.value=value;form.append(manual);manual.select();statusLine.textContent='Скопируйте выделенный текст и отправьте автору.'}
 }
-</script><script src="model/tour.js?v=island15"></script><style>
+</script><script src="model/tour.js?v=corner16"></script><style>
 #colours,#colours>div,#finishbar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
 #colours{padding:2px 0 16px;gap:10px;font:600 15px/1.3 system-ui}
 #colours button,#finishbar button,#liveFinish,#profiles{display:inline-flex;align-items:center;font:500 14px/1.3 system-ui;gap:7px;border:1px solid #c8d3cb;border-radius:50px;padding:9px 12px;color:#184438;background:#faf9f4}
